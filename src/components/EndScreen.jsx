@@ -90,7 +90,6 @@ export default function EndScreen({ stats, onPlayAgain }) {
         await navigator.share({
           title: 'Sortir Cepat — Bukan Sekadar Tong',
           text,
-          url: shareUrl,
         });
         setCopiedShare(true);
         setTimeout(() => setCopiedShare(false), 2500);
