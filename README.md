@@ -7,9 +7,7 @@
 
 ## 🌐 Alamat Website
 
-- **Deployment (Direncanakan):** [https://sortircepat.vercel.app](https://sortircepat.vercel.app)
-
-*(Catatan: Tautan di atas merupakan alamat deployment publik yang direncanakan untuk project Sortir Cepat).*
+- **Deployment:** [https://sortircepat.vercel.app](https://sortircepat.vercel.app)
 
 ---
 
