@@ -1,0 +1,70 @@
+/* Google Fonts import fallback */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Color Palette Sesuai Panduan */
+  --bg-main: #F7FAF5;
+  --bg-green-light: #DCFCE7;
+  --bg-yellow-light: #FEF3C7;
+  --bg-red-light: #FEE2E2;
+
+  --text-main: #3F4943;
+  --text-dark: #19201C;
+  --text-muted: #6B7280;
+
+  --primary-green: #005235;
+  --primary-green-hover: #003e28;
+  --primary-green-light: #E8F5EE;
+
+  --color-organik: #15803D;
+  --border-organik: #86EFAC;
+  --color-daur-ulang: #B45309;
+  --border-daur-ulang: #FDE68A;
+  --color-residu: #B91C1C;
+  --border-residu: #FCA5A5;
+
+  --border-card: #E5E7EB;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  --card-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.06),
+    0 4px 6px -4px rgba(0, 0, 0, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
