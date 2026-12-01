@@ -1,13 +1,100 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import ItemIcon from './ItemIcon';
 import { CATEGORIES } from '../data/trashItems';
-import { RotateCcw, Share2, Check, CheckCircle2, AlertTriangle } from 'lucide-react';
+import {
+  RotateCcw,
+  Share2,
+  Check,
+  CheckCircle2,
+  AlertTriangle,
+  ChevronDown,
+  X,
+} from 'lucide-react';
+
+/**
+ * Kartu detail edukasi 4 bagian (dipakai oleh panel kanan desktop dan pop-down mobile portrait)
+ */
+function EducationDetailCard({ item, onCloseMobile }) {
+  const categoryMeta =
+    CATEGORIES[item.category.toUpperCase()] || CATEGORIES.RESIDU;
+
+  return (
+    <div className="edu-detail-card">
+      {/* Header with Category Badge */}
+      <div className="detail-top-bar">
+        <div className="detail-header-left">
+          <div className="detail-icon-circle">
+            <ItemIcon name={item.icon} size={28} />
+          </div>
+          <div>
+            <span className="detail-composition-tag">
+              Komposisi : {item.composition}
+            </span>
+            <h3 className="detail-item-title">{item.name}</h3>
+          </div>
+        </div>
+
+        <div className="detail-header-right">
+          <span
+            className="detail-category-badge"
+            style={{
+              backgroundColor: categoryMeta.bgColor,
+              borderColor: categoryMeta.borderColor,
+              color: categoryMeta.color,
+            }}
+          >
+            {categoryMeta.name}
+          </span>
+          {onCloseMobile && (
+            <button
+              type="button"
+              className="edu-mobile-close-btn"
+              onClick={onCloseMobile}
+              aria-label={`Tutup detail ${item.name}`}
+              title="Tutup"
+            >
+              <X size={16} />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Box 1: Miskonsepsi Umum (Pink Box) */}
+      <div className="detail-box box-misconception">
+        <h4 className="box-title text-red-700">Miskonsepsi Umum</h4>
+        <p className="box-body">{item.misconception}</p>
+      </div>
+
+      {/* Box 2: Dampak di Fasilitas Daur Ulang (White/Border Box) */}
+      <div className="detail-box box-recycling-impact">
+        <h4 className="box-title text-gray-800">
+          Dampak di Fasilitas Daur Ulang
+        </h4>
+        <p className="box-body">{item.recyclingImpact}</p>
+      </div>
+
+      {/* Section 3: Bedah Fakta Ilmiah (Text with Green Title) */}
+      <div className="detail-science-section">
+        <h4 className="science-title">Bedah Fakta Ilmiah</h4>
+        <p className="science-body">{item.scientificFact}</p>
+      </div>
+
+      {/* Box 4: Langkah nyata mulai besok (Light Green Box) */}
+      <div className="detail-box box-action-tip">
+        <h4 className="box-title text-green-800">Langkah nyata mulai besok</h4>
+        <p className="box-body text-green-900">{item.actionTip}</p>
+      </div>
+    </div>
+  );
+}
 
 export default function EndScreen({ stats, onPlayAgain }) {
   const [filter, setFilter] = useState('all'); // 'all' | 'mistakes'
   const [copiedShare, setCopiedShare] = useState(false);
   const [selectedItemId, setSelectedItemId] = useState(null);
+  const [mobileExpandedId, setMobileExpandedId] = useState(null);
+  const itemRefs = useRef({});
 
   // Trigger celebration confetti on mount
   useEffect(() => {
@@ -110,9 +197,25 @@ export default function EndScreen({ stats, onPlayAgain }) {
     }
   };
 
-  const activeCategoryMeta = activeEntry
-    ? CATEGORIES[activeEntry.item.category.toUpperCase()] || CATEGORIES.RESIDU
-    : CATEGORIES.RESIDU;
+  // Pilih item untuk desktop (selalu terpilih) dan toggle pop-down khusus mobile portrait
+  const handleSelectItem = (itemId) => {
+    setSelectedItemId(itemId);
+    const willOpen = mobileExpandedId !== itemId;
+    setMobileExpandedId(willOpen ? itemId : null);
+
+    if (
+      willOpen &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches
+    ) {
+      setTimeout(() => {
+        const el = itemRefs.current[itemId];
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 150);
+    }
+  };
 
   return (
     <div className="end-screen-container">
@@ -256,28 +359,69 @@ export default function EndScreen({ stats, onPlayAgain }) {
             ) : (
               filteredItems.map((entry) => {
                 const isSelected = activeEntry?.item.id === entry.item.id;
+                const isMobileExpanded = mobileExpandedId === entry.item.id;
                 return (
                   <div
                     key={entry.item.id}
-                    className={`edu-list-item ${isSelected ? 'selected' : ''}`}
-                    onClick={() => setSelectedItemId(entry.item.id)}
-                    role="button"
-                    tabIndex={0}
+                    className="edu-list-item-wrapper"
+                    ref={(el) => {
+                      itemRefs.current[entry.item.id] = el;
+                    }}
                   >
-                    <div className="edu-list-icon">
-                      <ItemIcon
-                        name={entry.item.icon}
-                        size={24}
-                        className={isSelected ? 'text-white' : 'text-gray-700'}
+                    <div
+                      className={`edu-list-item ${isSelected ? 'selected' : ''} ${isMobileExpanded ? 'mobile-expanded' : ''
+                        }`}
+                      onClick={() => handleSelectItem(entry.item.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleSelectItem(entry.item.id);
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isMobileExpanded}
+                    >
+                      <div className="edu-list-icon">
+                        <ItemIcon
+                          name={entry.item.icon}
+                          size={24}
+                          className={
+                            isSelected || isMobileExpanded
+                              ? 'edu-icon-svg-active'
+                              : 'edu-icon-svg'
+                          }
+                        />
+                      </div>
+                      <div className="edu-list-meta">
+                        <h4 className="edu-list-name">{entry.item.name}</h4>
+                        <span className="edu-list-status">
+                          {entry.wasTricked
+                            ? 'terkecoh di sesi ini'
+                            : 'berhasil di hindari'}
+                        </span>
+                      </div>
+                      <ChevronDown
+                        size={18}
+                        className="edu-mobile-chevron"
+                        aria-hidden="true"
                       />
                     </div>
-                    <div className="edu-list-meta">
-                      <h4 className="edu-list-name">{entry.item.name}</h4>
-                      <span className="edu-list-status">
-                        {entry.wasTricked
-                          ? 'terkecoh di sesi ini'
-                          : 'berhasil di hindari'}
-                      </span>
+
+                    {/* Panel Pop-Down Khusus Mobile Portrait */}
+                    <div
+                      className={`edu-mobile-accordion-wrapper ${isMobileExpanded ? 'open' : ''
+                        }`}
+                      aria-hidden={!isMobileExpanded}
+                    >
+                      <div className="edu-mobile-accordion-inner">
+                        {isMobileExpanded && (
+                          <EducationDetailCard
+                            item={entry.item}
+                            onCloseMobile={() => setMobileExpandedId(null)}
+                          />
+                        )}
+                      </div>
                     </div>
                   </div>
                 );
@@ -285,70 +429,10 @@ export default function EndScreen({ stats, onPlayAgain }) {
             )}
           </div>
 
-          {/* Right Column: Detailed Breakdown Card */}
+          {/* Right Column: Detailed Breakdown Card (Desktop / Landscape) */}
           <div className="education-detail-col">
             {activeEntry ? (
-              <div className="edu-detail-card">
-                {/* Header with Category Badge */}
-                <div className="detail-top-bar">
-                  <div className="detail-header-left">
-                    <div className="detail-icon-circle">
-                      <ItemIcon name={activeEntry.item.icon} size={28} />
-                    </div>
-                    <div>
-                      <span className="detail-composition-tag">
-                        Komposisi : {activeEntry.item.composition}
-                      </span>
-                      <h3 className="detail-item-title">
-                        {activeEntry.item.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <span
-                    className="detail-category-badge"
-                    style={{
-                      backgroundColor: activeCategoryMeta.bgColor,
-                      borderColor: activeCategoryMeta.borderColor,
-                      color: activeCategoryMeta.color,
-                    }}
-                  >
-                    {activeCategoryMeta.name}
-                  </span>
-                </div>
-
-                {/* Box 1: Miskonsepsi Umum (Pink Box) */}
-                <div className="detail-box box-misconception">
-                  <h4 className="box-title text-red-700">Miskonsepsi Umum</h4>
-                  <p className="box-body">{activeEntry.item.misconception}</p>
-                </div>
-
-                {/* Box 2: Dampak di Fasilitas Daur Ulang (White/Border Box) */}
-                <div className="detail-box box-recycling-impact">
-                  <h4 className="box-title text-gray-800">
-                    Dampak di Fasilitas Daur Ulang
-                  </h4>
-                  <p className="box-body">{activeEntry.item.recyclingImpact}</p>
-                </div>
-
-                {/* Section 3: Bedah Fakta Ilmiah (Text with Green Title) */}
-                <div className="detail-science-section">
-                  <h4 className="science-title">Bedah Fakta Ilmiah</h4>
-                  <p className="science-body">
-                    {activeEntry.item.scientificFact}
-                  </p>
-                </div>
-
-                {/* Box 4: Langkah nyata mulai besok (Light Green Box) */}
-                <div className="detail-box box-action-tip">
-                  <h4 className="box-title text-green-800">
-                    Langkah nyata mulai besok
-                  </h4>
-                  <p className="box-body text-green-900">
-                    {activeEntry.item.actionTip}
-                  </p>
-                </div>
-              </div>
+              <EducationDetailCard item={activeEntry.item} />
             ) : (
               <div className="no-item-selected">
                 Pilih barang di sebelah kiri untuk melihat bedah materinya.

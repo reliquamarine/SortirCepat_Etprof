@@ -582,6 +582,246 @@ export const TRASH_ITEMS = [
     actionTip:
       'Rendam dengan gula merah dan air (rasio 3:1:10) selama 3 bulan untuk membuat cairan eco-enzyme.',
   },
+  {
+    id: 'ampas-kopi',
+    name: 'Ampas Kopi & Teh Tubruk',
+    category: 'organik',
+    composition: 'Serat Biji Kopi / Daun Teh Alami Kaya Nitrogen',
+    isTrap: false,
+    isB3: false,
+    weightKg: 0.1,
+    icon: 'coffee',
+    clue: 'Bubuk ampas kopi hitam atau daun teh seduhan tanpa kantong',
+    shortFeedback: 'Ampas kopi dan daun teh murni kaya nitrogen untuk kompos.',
+    misconception:
+      'Sering dibuang ke wastafel atau dikira terlalu asam untuk tanaman jika dikomposkan.',
+    recyclingImpact:
+      'Jika dibuang ke wastafel dapat menyumbat pipa, sedangkan di komposter ampas kopi mempercepat aktivitas mikroba pengurai.',
+    scientificFact:
+      'Ampas kopi mengandung sekitar 2% nitrogen beserta mineral kalium dan fosfor yang dibutuhkan bakteri kompos untuk mengurai sampah cokelat.',
+    actionTip:
+      'Campurkan ampas kopi dingin ke komposter rumah atau taburkan tipis di sekitar pangkal tanaman.',
+  },
+  {
+    id: 'kulit-bawang',
+    name: 'Kulit Bawang & Potongan Sayur',
+    category: 'organik',
+    composition: 'Selulosa Nabati, Mineral & Senyawa Sulfur Alami',
+    isTrap: false,
+    isB3: false,
+    weightKg: 0.15,
+    icon: 'leaf',
+    clue: 'Kulit bawang merah/putih dan bonggol sayur sisa memasak',
+    shortFeedback: 'Sisa kupasan sayur dapur mudah terurai menjadi pupuk kompos.',
+    misconception:
+      'Sering langsung disatukan dengan plastik pembungkus belanjaan ke tong residu.',
+    recyclingImpact:
+      'Di TPA tertutup yang tercampur plastik, sisa sayur menghasilkan gas metana; di kompos, ia berubah menjadi humus penyubur tanah.',
+    scientificFact:
+      'Kulit bawang mengandung antioksidan quercetin serta mineral kalium dan kalsium yang tetap bermanfaat setelah terurai dalam kompos.',
+    actionTip:
+      'Siapkan wadah kecil khusus di dapur untuk menampung sisa kupasan sayur sebelum masuk komposter.',
+  },
+  {
+    id: 'roti-basi',
+    name: 'Roti & Kue Basi',
+    category: 'organik',
+    composition: 'Karbohidrat Tepung, Ragi & Gula Alami',
+    isTrap: false,
+    isB3: false,
+    weightKg: 0.2,
+    icon: 'cookie',
+    clue: 'Roti tawar atau kue basah berjamur yang sudah tidak layak makan',
+    shortFeedback: 'Makanan basi tanpa plastik bisa diolah kompos atau pakan maggot.',
+    misconception:
+      'Sering dibuang masih terbungkus plastik kemasan ke tong sampah umum.',
+    recyclingImpact:
+      'Membusuk cepat dan memicu bau di TPA jika tercampur sampah anorganik, padahal sangat bernutrisi bagi larva pengurai BSF.',
+    scientificFact:
+      'Larva Black Soldier Fly (maggot BSF) mampu mengurai limbah karbohidrat seperti roti basi hingga 70% lebih cepat dibanding pengomposan pasif.',
+    actionTip:
+      'Keluarkan roti basi dari plastik kemasannya terlebih dahulu sebelum dibuang ke tong organik.',
+  },
+  {
+    id: 'tusuk-sate-bambu',
+    name: 'Tusuk Sate / Sumpit Bambu Bersih',
+    category: 'organik',
+    composition: 'Serat Kayu / Bambu Alami Tanpa Lapisan Cat',
+    isTrap: false,
+    isB3: false,
+    weightKg: 0.05,
+    icon: 'utensils',
+    clue: 'Tusuk sate atau sumpit bambu polos setelah dipakai makan',
+    shortFeedback: 'Bambu alami tanpa cat atau plastik dapat terurai di komposter.',
+    misconception:
+      'Dikira tidak bisa terurai karena teksturnya keras dan tidak cepat membusuk seperti daun.',
+    recyclingImpact:
+      'Berfungsi sebagai unsur karbon (sampah cokelat) untuk menjaga rongga udara di dalam tumpukan kompos.',
+    scientificFact:
+      'Bambu alami tersusun atas selulosa dan lignin yang dapat diuraikan oleh jamur pengurai kayu menjadi bahan organik tanah.',
+    actionTip:
+      'Patahkan tusuk sate agar tidak melukai petugas kebersihan, lalu masukkan ke kompos atau lubang biopori.',
+  },
+  {
+    id: 'gelas-plastik-bersih',
+    name: 'Gelas Plastik PP Bersih & Kering',
+    category: 'daur_ulang',
+    composition: 'Polypropylene (PP Kode 5) Bersih Tanpa Tutup Foil',
+    isTrap: false,
+    isB3: false,
+    weightKg: 0.04,
+    icon: 'cup-soda',
+    clue: 'Gelas plastik minuman bening yang sudah dibilas dan dikeringkan',
+    shortFeedback: 'Gelas plastik PP bersih bernilai tinggi untuk dicacah jadi biji plastik.',
+    misconception:
+      'Sering disamakan dengan gelas kopi kertas padahal plastik PP murni sangat mudah didaur ulang.',
+    recyclingImpact:
+      'Jika bersih dari sisa minuman dan plastik segel tutupnya, gelas PP dapat dilebur ulang menjadi pot tanaman atau wadah rumah tangga.',
+    scientificFact:
+      'Plastik kode 5 (Polypropylene) memiliki titik leleh tinggi (~160°C) dan ketahanan mekanis baik untuk didaur ulang menjadi produk injeksi baru.',
+    actionTip:
+      'Lepas segel plastik penutup dan sedotannya, lalu bilas gelas plastik sebelum masuk tong kuning.',
+  },
+  {
+    id: 'koran-majalah',
+    name: 'Koran & Majalah Bekas Kering',
+    category: 'daur_ulang',
+    composition: 'Serat Selulosa Kertas Cetak Kering',
+    isTrap: false,
+    isB3: false,
+    weightKg: 0.35,
+    icon: 'newspaper',
+    clue: 'Tumpukan koran atau majalah bekas yang bersih dan tidak basah',
+    shortFeedback: 'Koran dan majalah kering dapat didaur ulang menjadi karton atau kertas baru.',
+    misconception:
+      'Sering dikira tidak bisa didaur ulang karena bertinta cetak tebal.',
+    recyclingImpact:
+      'Pabrik kertas memiliki tahap de-inking untuk memisahkan tinta cetak dari serat kertas sehingga dapat diolah ulang dengan efisien.',
+    scientificFact:
+      'Mendaur ulang kertas koran bekas menggunakan energi 40–60% lebih sedikit dibandingkan membuat bubur kertas dari kayu hutan baru.',
+    actionTip:
+      'Ikat tumpukan koran dan majalah dalam kondisi kering sebelum disetor ke bank sampah.',
+  },
+  {
+    id: 'kaleng-biskuit',
+    name: 'Kaleng Biskuit / Tutup Logam Bersih',
+    category: 'daur_ulang',
+    composition: 'Baja Lapis Timah (Tinplate Steel) 100% Recyclable',
+    isTrap: false,
+    isB3: false,
+    weightKg: 0.3,
+    icon: 'package',
+    clue: 'Kaleng bekas biskuit atau wadah makanan logam yang sudah kosong dan bersih',
+    shortFeedback: 'Logam kaleng bersih dapat dilebur kembali tanpa menurunkan kualitasnya.',
+    misconception:
+      'Kadang dibuang ke residu karena dianggap besi rongsokan biasa yang tidak laku.',
+    recyclingImpact:
+      'Kaleng baja sangat mudah dipisahkan di fasilitas sortir menggunakan magnet besar dan bernilai ekonomi tinggi.',
+    scientificFact:
+      'Baja adalah material yang paling banyak didaur ulang di dunia dan dapat dilebur berulang kali tanpa kehilangan kekuatan strukturnya.',
+    actionTip:
+      'Manfaatkan ulang sebagai wadah penyimpanan barang di rumah, atau setor bersih ke bank sampah.',
+  },
+  {
+    id: 'kardus-telur',
+    name: 'Karton Wadah Telur (Egg Tray) Kering',
+    category: 'daur_ulang',
+    composition: 'Bubur Kertas Cetak Kering (Molded Pulp)',
+    isTrap: false,
+    isB3: false,
+    weightKg: 0.12,
+    icon: 'box',
+    clue: 'Wadah karton tempat telur yang masih kering dan bebas noda pecah',
+    shortFeedback: 'Karton wadah telur kering masih dapat diproses menjadi bubur kertas daur ulang.',
+    misconception:
+      'Sering dikira langsung menjadi residu karena permukaannya kasar dan tipis.',
+    recyclingImpact:
+      'Selama tidak terkena cairan telur mentah atau minyak, karton ini tetap bisa diolah kembali menjadi kemasan pelindung barang.',
+    scientificFact:
+      'Molded pulp terbuat dari 100% serat kertas daur ulang yang dibentuk ulang dengan air tanpa perekat kimia sintetis.',
+    actionTip:
+      'Kembalikan karton telur yang masih utuh dan bersih ke penjual telur langganan agar bisa dipakai ulang.',
+  },
+  {
+    id: 'kemasan-makanan-kotor',
+    name: 'Wadah Plastik Berminyak & Kotor',
+    category: 'residu',
+    composition: 'Plastik Mika/PP + Kontaminasi Minyak & Sisa Saus',
+    isTrap: true,
+    isB3: false,
+    weightKg: 0.08,
+    icon: 'box',
+    clue: 'Kotak plastik makanan takeaway yang masih kotor berminyak dan bersaus',
+    shortFeedback: 'Sisa minyak dan saus pada wadah plastik mencemari mesin dan batch daur ulang.',
+    misconception:
+      'Langsung dimasukkan ke tong kuning tanpa dicuci karena berbahan plastik bening.',
+    recyclingImpact:
+      'Minyak dan sisa makanan yang menempel pada plastik menarik hama, menimbulkan bau busuk, dan merusak kualitas pelet plastik daur ulang.',
+    scientificFact:
+      'Fasilitas daur ulang membutuhkan bahan baku bersih; kontaminasi lemak makanan menurunkan mutu polimer daur ulang hingga tidak dapat diproses.',
+    actionTip:
+      'Cuci bersih wadah plastik dengan sabun hingga kesat sebelum masuk daur ulang, atau masukkan ke residu jika sulit dibersihkan.',
+  },
+  {
+    id: 'kantong-kresek-kotor',
+    name: 'Kantong Plastik Kresek Kotor / Tipis',
+    category: 'residu',
+    composition: 'Film Plastik HDPE Tipis + Kontaminasi Air/Kotoran',
+    isTrap: true,
+    isB3: false,
+    weightKg: 0.03,
+    icon: 'shopping-bag',
+    clue: 'Kantong plastik belanja tipis yang basah atau terkena sisa sayur dan daging',
+    shortFeedback: 'Plastik kresek tipis dan kotor mudah tersangkut di mesin sortir daur ulang.',
+    misconception:
+      'Semua kantong plastik sering dianggap otomatis masuk tong daur ulang.',
+    recyclingImpact:
+      'Plastik film tipis yang kotor sering melilit poros mesin pencacah di pabrik sortir dan memiliki biaya pencucian yang jauh lebih tinggi dari nilai jualnya.',
+    scientificFact:
+      'Kantong plastik sekali pakai membutuhkan waktu puluhan hingga ratusan tahun untuk terpecah menjadi mikroplastik di tanah dan perairan.',
+    actionTip:
+      'Bawa tas belanja kain lipat sendiri setiap berbelanja untuk mengurangi timbulan kantong kresek.',
+  },
+  {
+    id: 'kabel-rusak',
+    name: 'Kabel Charger & Earphone Rusak',
+    category: 'residu',
+    composition: 'Tembaga, Timbal Solder & Selubung PVC (E-Waste B3)',
+    isTrap: true,
+    isB3: true,
+    weightKg: 0.15,
+    icon: 'cable',
+    clue: 'Kabel pengisi daya ponsel atau earphone putus yang sudah tidak berfungsi',
+    shortFeedback: 'Termasuk limbah elektronik (e-waste/B3). Jangan dibuang ke tong biasa.',
+    misconception:
+      'Sering dibuang ke tong plastik atau sampah umum karena terbungkus karet/plastik.',
+    recyclingImpact:
+      'Jika dibuang ke TPA dan terbakar, selubung PVC dan solder timbal pada kabel melepaskan gas dioksin dan logam berat beracun ke udara.',
+    scientificFact:
+      'Limbah elektronik (e-waste) mengandung logam berat seperti timbal dan zat penghambat nyala api brominasi yang berbahaya bagi lingkungan dan saraf.',
+    actionTip:
+      'Kumpulkan kabel dan elektronik rusak, lalu serahkan ke dropbox e-waste resmi di pusat kota atau gerai elektronik.',
+  },
+  {
+    id: 'kaleng-aerosol',
+    name: 'Kaleng Aerosol / Semprotan Nyamuk',
+    category: 'residu',
+    composition: 'Tabung Logam Bertekanan + Residu Propellan & Insektisida B3',
+    isTrap: true,
+    isB3: true,
+    weightKg: 0.25,
+    icon: 'spray-can',
+    clue: 'Kaleng semprotan nyamuk, cat semprot, atau parfum bertekanan yang habis',
+    shortFeedback: 'Limbah B3 bertekanan yang berisiko meledak di truk sampah atau tungku daur ulang.',
+    misconception:
+      'Sering dimasukkan ke tong kuning daur ulang karena tabungnya terbuat dari logam.',
+    recyclingImpact:
+      'Sisa gas propelan yang terperangkap dapat meledak saat kaleng dipres di truk sampah atau dilebur dalam tungku peleburan logam.',
+    scientificFact:
+      'Kaleng aerosol mengandung senyawa volatil mudah terbakar dan residu bahan kimia B3 sehingga memerlukan penanganan khusus terpisah dari logam rumah tangga.',
+    actionTip:
+      'Jangan melubangi atau membakar kaleng aerosol; pisahkan ke wadah khusus B3 untuk disetor ke pengelola limbah resmi.',
+  },
 ];
 
 /**

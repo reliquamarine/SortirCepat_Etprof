@@ -4,13 +4,19 @@ import { TRASH_ITEMS, TrashDeck } from '../src/data/trashItems.js';
 
 console.log('--- Testing Sortir Cepat Database & Game Logic ---');
 
-// Test 1: Item database completeness & shortFeedback
-assert(TRASH_ITEMS.length >= 25, `Expected >= 25 items, got ${TRASH_ITEMS.length}`);
-console.log(`✓ Item database has ${TRASH_ITEMS.length} items (Requirement: 25+)`);
+// Test 1: Item database completeness, uniqueness, & shortFeedback
+assert(TRASH_ITEMS.length >= 40, `Expected >= 40 items, got ${TRASH_ITEMS.length}`);
+console.log(`✓ Item database has ${TRASH_ITEMS.length} items (Requirement: 40+)`);
 
+const seenIds = new Set();
+const seenNames = new Set();
 TRASH_ITEMS.forEach((item) => {
   assert(item.id, `Item missing id: ${JSON.stringify(item)}`);
+  assert(!seenIds.has(item.id), `Duplicate item id found: ${item.id}`);
+  seenIds.add(item.id);
   assert(item.name, `Item missing name: ${item.id}`);
+  assert(!seenNames.has(item.name), `Duplicate item name found: ${item.name}`);
+  seenNames.add(item.name);
   assert(
     ['organik', 'daur_ulang', 'residu'].includes(item.category),
     `Invalid category for ${item.id}: ${item.category}`

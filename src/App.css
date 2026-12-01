@@ -1164,14 +1164,31 @@
   flex-shrink: 0;
 }
 
-.edu-list-item.selected .edu-list-icon {
+.edu-list-item-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-list-item.selected .edu-list-icon,
+.edu-icon-svg-active {
   color: #ffffff;
+}
+
+.edu-icon-svg {
+  color: #374151;
+}
+
+.edu-mobile-chevron,
+.edu-mobile-accordion-wrapper,
+.edu-mobile-close-btn {
+  display: none;
 }
 
 .edu-list-meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1;
 }
 
 .edu-list-name {
@@ -1250,6 +1267,13 @@
   font-weight: 800;
   color: var(--text-dark);
   line-height: 1.25;
+}
+
+.detail-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .detail-category-badge {
@@ -1464,5 +1488,119 @@
 
   .stat-box-value {
     font-size: 20px;
+  }
+}
+
+/* --------------------------------------------------------
+   7. MOBILE PORTRAIT EDUCATION POP-DOWN (ACCORDION)
+   Khusus HP Portrait; tidak memengaruhi mode Laptop/PC Landscape
+   -------------------------------------------------------- */
+@media (max-width: 768px) and (orientation: portrait) {
+  .education-detail-col {
+    display: none;
+  }
+
+  .education-list-col {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+
+  /* Pada mobile portrait, highlight hijau hanya mengikuti item yang sedang terbuka (accordion) */
+  .edu-list-item.selected:not(.mobile-expanded) {
+    background-color: #ffffff;
+    border-color: #D1D5DB;
+    color: var(--text-dark);
+  }
+
+  .edu-list-item.selected:not(.mobile-expanded) .edu-list-icon,
+  .edu-list-item.selected:not(.mobile-expanded) .edu-icon-svg-active {
+    color: #374151;
+  }
+
+  .edu-list-item.selected:not(.mobile-expanded) .edu-list-name {
+    color: var(--text-dark);
+  }
+
+  .edu-list-item.selected:not(.mobile-expanded) .edu-list-status {
+    color: var(--text-muted);
+  }
+
+  .edu-list-item.mobile-expanded {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: #ffffff;
+  }
+
+  .edu-list-item.mobile-expanded .edu-list-icon,
+  .edu-list-item.mobile-expanded .edu-icon-svg-active {
+    color: #ffffff;
+  }
+
+  .edu-list-item.mobile-expanded .edu-list-name,
+  .edu-list-item.mobile-expanded .edu-list-status {
+    color: #ffffff;
+  }
+
+  .edu-mobile-chevron {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform 0.25s ease, color 0.2s ease;
+  }
+
+  .edu-list-item.mobile-expanded .edu-mobile-chevron {
+    transform: rotate(180deg);
+    color: #ffffff;
+  }
+
+  .edu-mobile-accordion-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.25s ease, opacity 0.2s ease, margin-top 0.25s ease;
+  }
+
+  .edu-mobile-accordion-wrapper.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 8px;
+  }
+
+  .edu-mobile-accordion-inner {
+    overflow: hidden;
+  }
+
+  .edu-mobile-accordion-inner .edu-detail-card {
+    border-radius: 20px;
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
+  .edu-mobile-accordion-inner .detail-top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .edu-mobile-accordion-inner .detail-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .edu-mobile-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    background-color: #F3F4F6;
+    color: var(--text-main);
+    border: 1px solid #E5E7EB;
+  }
+
+  .edu-mobile-close-btn:active {
+    background-color: #E5E7EB;
   }
 }

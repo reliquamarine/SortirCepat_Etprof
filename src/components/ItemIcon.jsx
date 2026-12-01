@@ -27,6 +27,9 @@ import {
   Square,
   Citrus,
   Trash2,
+  Newspaper,
+  Cable,
+  Cookie,
 } from 'lucide-react';
 
 const ICON_MAP = {
@@ -57,6 +60,9 @@ const ICON_MAP = {
   'spray-can': SprayCan,
   square: Square,
   citrus: Citrus,
+  newspaper: Newspaper,
+  cable: Cable,
+  cookie: Cookie,
 };
 
 export default function ItemIcon({ name, size = 28, className = '' }) {
