@@ -30,7 +30,7 @@ function EducationDetailCard({ item, onCloseMobile }) {
           </div>
           <div>
             <span className="detail-composition-tag">
-              Komposisi : {item.composition}
+              Komposisi : {item.composition} • Estimasi bobot: ~{item.weightKg} kg
             </span>
             <h3 className="detail-item-title">{item.name}</h3>
           </div>
@@ -157,14 +157,13 @@ export default function EndScreen({ stats, onPlayAgain }) {
   const totalItemsCount = sessionItems.length;
   const trickedCount = sessionItems.filter((e) => e.wasTricked).length;
 
-  // Calculate CO2 emissions prevented (~1.4 kg CO2 per kg of correctly sorted waste)
-  const co2PreventedKg = (stats.totalWeightKg * 1.4).toFixed(1);
+  const divertedWeightKg = stats.divertedWeightKg ?? 0;
 
   // Share score action (mendukung Web Share API bawaan & fallback Clipboard API)
   const handleShare = async () => {
     const shareUrl = 'https://sortircepat.vercel.app';
     const text =
-      `🌱 Aku berhasil menyelamatkan ${stats.totalWeightKg} kg sampah dari TPA di Sortir Cepat!\n\n` +
+      `🌱 Aku berhasil memilah ${stats.totalWeightKg} kg sampah dengan tepat di Sortir Cepat (${divertedWeightKg} kg organik & daur ulang)!\n\n` +
       `Skor: ${stats.score.toLocaleString('id-ID')}\n` +
       `Akurasi: ${stats.accuracy}%\n` +
       `Max Combo: x${stats.maxCombo}\n\n` +
@@ -249,14 +248,16 @@ export default function EndScreen({ stats, onPlayAgain }) {
 
           {/* Main Headline */}
           <h1 className="summary-headline">
-            Kamu berhasil menyelamatkan {stats.totalWeightKg}kg sampah dari TPA
-            hari ini!
+            Kamu berhasil memilah {stats.totalWeightKg} kg sampah dengan tepat!
           </h1>
 
           {/* Environmental Subtext */}
           <p className="summary-subtext">
-            Pemilahan tepatmu setara mencegah {co2PreventedKg} kg emisi CO2 dan
-            menjaga kesegaran ekosistem kota
+            Termasuk <strong>{divertedWeightKg} kg</strong> sampah organik &amp;
+            daur ulang yang berpotensi dialihkan dari TPA.{' '}
+            <span className="summary-estimate-note">
+              (Estimasi edukatif berdasarkan asumsi bobot simulasi per item)
+            </span>
           </p>
 
           {/* Action buttons */}

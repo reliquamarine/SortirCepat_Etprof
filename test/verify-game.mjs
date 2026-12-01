@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import { TRASH_ITEMS, TrashDeck } from '../src/data/trashItems.js';
+import { TRASH_ITEMS, TrashDeck, calculateSessionWeights } from '../src/data/trashItems.js';
 import { getHighScore, saveHighScore, HIGH_SCORE_KEY } from '../src/utils/storage.js';
 
 console.log('--- Testing Sortir Cepat Database & Game Logic ---');
@@ -143,5 +143,21 @@ assert.strictEqual(getHighScore(), 0);
 storageMap.set(HIGH_SCORE_KEY, '-250');
 assert.strictEqual(getHighScore(), 0);
 console.log('✓ Verified all 8 Local High Score scenarios and corrupted storage validation');
+
+// Test 8: Session weight calculation (total vs diverted from TPA)
+const organicItem = TRASH_ITEMS.find((i) => i.id === 'kulit-pisang'); // 0.12
+const recycleItem = TRASH_ITEMS.find((i) => i.id === 'kardus-kering'); // 0.35
+const residuItem = TRASH_ITEMS.find((i) => i.id === 'botol-isi-air'); // 0.35
+const wrongItem = TRASH_ITEMS.find((i) => i.id === 'kaleng-soda'); // 0.02
+
+const weights = calculateSessionWeights([
+  { item: organicItem, isCorrect: true },
+  { item: recycleItem, isCorrect: true },
+  { item: residuItem, isCorrect: true },
+  { item: wrongItem, isCorrect: false },
+]);
+assert.strictEqual(weights.totalWeightKg, 0.82); // 0.12 + 0.35 + 0.35 (wrongItem excluded)
+assert.strictEqual(weights.divertedWeightKg, 0.47); // 0.12 + 0.35 (residu excluded)
+console.log('✓ Verified session weight calculation (total vs diverted from TPA)');
 
 console.log('\nAll test suites passed with 100% success! 🎉');

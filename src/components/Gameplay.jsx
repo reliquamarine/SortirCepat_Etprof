@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { TrashDeck, CATEGORIES } from '../data/trashItems';
+import { TrashDeck, CATEGORIES, calculateSessionWeights } from '../data/trashItems';
 import { sound } from '../utils/audio';
 import TrashCard from './TrashCard';
 import SortingBins from './SortingBins';
@@ -55,10 +55,8 @@ export default function Gameplay({ onGameOver }) {
       const accuracy =
         totalSorted > 0 ? Math.round((correctCount / totalSorted) * 100) : 0;
 
-      // Calculate total weight saved (from correct items)
-      const totalWeightKg = records
-        .filter((r) => r.isCorrect)
-        .reduce((sum, r) => sum + (r.item.weightKg || 0.2), 0);
+      // Calculate estimated simulation weights (only from correctly sorted items)
+      const { totalWeightKg, divertedWeightKg } = calculateSessionWeights(records);
 
       onGameOver({
         finishReason: reason, // 'time_up' | 'lives_out'
@@ -67,7 +65,8 @@ export default function Gameplay({ onGameOver }) {
         correctCount,
         wrongCount,
         maxCombo,
-        totalWeightKg: parseFloat(totalWeightKg.toFixed(1)),
+        totalWeightKg,
+        divertedWeightKg,
         records,
       });
     },

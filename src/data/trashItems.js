@@ -1,7 +1,7 @@
 /**
  * Database Sampah Sortir Cepat
- * Berisi 28 item harian dengan kategorisasi faktual, jebakan edukatif,
- * komposisi material, miskonsepsi umum, fakta ilmiah, ringkasan feedback edukasi, dan dampak lingkungan.
+ * Berisi 40 item harian dengan kategorisasi faktual sesuai praktik pemilahan di Indonesia,
+ * jebakan edukatif, komposisi material, miskonsepsi umum, penjelasan ilmiah, dan estimasi bobot simulasi.
  */
 
 export const CATEGORIES = {
@@ -48,16 +48,16 @@ export const TRASH_ITEMS = [
     composition: 'Kertas + Lapisan Kimia BPA/BPS',
     isTrap: true,
     isB3: false,
-    weightKg: 0.05,
+    weightKg: 0.01,
     icon: 'receipt',
     clue: 'Kertas struk licin mengilap dari kasir minimarket',
     shortFeedback: 'Lapisan kimianya dapat mencemari proses daur ulang kertas.',
     misconception:
       'Terlihat dan terasa seperti kertas biasa sehingga sering langsung masuk ke tempat sampah kertas daur ulang.',
     recyclingImpact:
-      'Jika kertas thermal tercampur dalam jumlah banyak ke dalam bubur kertas (pulp), bahan kimia ini dapat mencemari seluruh batch kertas daur ulang, sehingga produk kertas baru yang dihasilkan berisiko mengandung sisa zat kimia berbahaya.',
+      'Jika kertas thermal tercampur ke dalam bubur kertas (pulp), bahan kimia pelapisnya dapat mencemari batch kertas daur ulang sehingga produk kertas baru berisiko mengandung residu kimia.',
     scientificFact:
-      'Menurut John Warner, Ph.D dari Institute for Green Chemistry, ada lebih banyak BPA dalam satu penerimaan kertas termal daripada jumlah total dari botol air polikarbonat yang digunakan selama bertahun-tahun.',
+      'Kertas struk thermal dilapisi zat pengembang warna seperti Bisphenol A (BPA) atau Bisphenol S (BPS) agar tulisan tercetak saat dipanaskan, sehingga tidak cocok untuk daur ulang kertas biasa.',
     actionTip: 'Tolak struk kertas jika tidak perlu, pilih struk digital via email/SMS.',
   },
   {
@@ -67,16 +67,16 @@ export const TRASH_ITEMS = [
     composition: 'Kertas Karton + Lapisan Plastik Polietilena (PE)',
     isTrap: true,
     isB3: false,
-    weightKg: 0.15,
+    weightKg: 0.02,
     icon: 'coffee',
     clue: 'Paper cup kopi takeaway dengan lapisan kedap air di dalamnya',
     shortFeedback: 'Lapisan film plastik di dalamnya sangat sulit dipisahkan dari kertas.',
     misconception:
       'Banyak orang mengira paper cup bisa didaur ulang bersama kertas biasa karena sebagian besar bahannya tampak seperti karton.',
     recyclingImpact:
-      'Lapisan film plastik tipis di bagian dalam menempel sangat kuat dan tidak larut saat direndam air di pabrik bubur kertas daur ulang, menyumbat filter mesin pencacah.',
+      'Lapisan film plastik tipis di bagian dalam menempel kuat dan tidak larut saat direndam air di pabrik bubur kertas biasa, sehingga menyumbat saringan mesin daur ulang.',
     scientificFact:
-      'Riset University of British Columbia menemukan bahwa memisahkan lapisan plastik dari gelas kopi kertas membutuhkan mesin hydro-pulper bersuhu tinggi khusus yang jarang tersedia di bank sampah lokal.',
+      'Memisahkan lapisan plastik polietilena (PE) dari serat kertas pada gelas kopi memerlukan proses pemisahan khusus bersuhu tinggi yang jarang tersedia di fasilitas daur ulang lokal.',
     actionTip: 'Bawa tumbler pribadi saat membeli kopi takeaway favoritmu.',
   },
   {
@@ -86,16 +86,16 @@ export const TRASH_ITEMS = [
     composition: 'Kardus Bergelombang + Lemak Minyak & Sisa Keju',
     isTrap: true,
     isB3: false,
-    weightKg: 0.35,
+    weightKg: 0.25,
     icon: 'pizza',
     clue: 'Kardus kemasan pizza dengan noda minyak dan saus menempel',
     shortFeedback: 'Minyak dan sisa makanan membuat kardus tidak bisa didaur ulang.',
     misconception:
       'Sering dikira Kuning (Daur Ulang) karena berbahan dasar kardus tebal yang biasanya laku dijual ke pengepul.',
     recyclingImpact:
-      'Kertas yang terkena minyak atau sisa makanan tidak dapat diproses dalam daur ulang. Minyak dan air tidak bisa menyatu; minyak mengikat serat kertas sehingga bubur kertas gagal memadat.',
+      'Kertas yang terkena minyak atau sisa makanan sulit diproses di pabrik kertas. Minyak dan air tidak menyatu sehingga mengganggu ikatan serat selulosa saat dijadikan bubur kertas.',
     scientificFact:
-      'Studi dari American Forest & Paper Association menegaskan bahwa bagian kardus yang sudah tembus minyak makanan otomatis menjadi residu dan merusak kualitas lembaran kertas daur ulang baru.',
+      'Serat kertas yang sudah jenuh oleh lemak dan minyak makanan menurunkan kekuatan lembaran kertas daur ulang dan sering ditolak oleh bank sampah maupun pengepul lokal.',
     actionTip:
       'Gunting bagian tutup kardus yang masih bersih dan kering untuk didaur ulang, buang bagian berminyak ke residu.',
   },
@@ -106,18 +106,18 @@ export const TRASH_ITEMS = [
     composition: 'Seng, Mangan Dioksida, Kadmium, Litium & Merkuri',
     isTrap: true,
     isB3: true,
-    weightKg: 0.1,
+    weightKg: 0.03,
     icon: 'battery',
     clue: 'Baterai jam dinding atau remote yang sudah habis daya',
     shortFeedback: 'Termasuk limbah B3. Jangan campurkan dengan sampah rumah tangga.',
     misconception:
       'Dibuang bercampur dengan sampah rumah tangga biasa karena ukurannya kecil dan tidak tampak beracun.',
     recyclingImpact:
-      'Jika hancur atau terlindas traktor TPA, zat kimia baterai bocor dan meresap ke dalam air tanah yang diminum warga sekitar, serta berisiko meledak dan memicu kebakaran TPA.',
+      'Jika hancur atau berkarat di TPA, logam berat dan elektrolit di dalamnya dapat bocor ke air tanah serta berisiko memicu percikan api atau ledakan (terutama baterai litium).',
     scientificFact:
-      'Satu baterai bekas ukuran AA yang berkarat berpotensi mencemari hingga puluhan ribu liter air tanah dengan logam berat beracun (Kementerian Lingkungan Hidup).',
+      'Berdasarkan PP No. 27 Tahun 2020 tentang Pengelolaan Sampah Spesifik, baterai bekas termasuk sampah mengandung B3 yang harus dipisahkan dari sampah rumah tangga biasa.',
     actionTip:
-      'Kumpulkan baterai bekas dalam toples kering tersendiri, lalu serahkan ke dropbox e-waste atau bank sampah resmi.',
+      'Kumpulkan baterai bekas dalam wadah kering tertutup tersendiri, lalu serahkan ke dropbox e-waste atau titik pengumpulan B3 resmi.',
   },
   {
     id: 'obat-kadaluwarsa',
@@ -126,18 +126,18 @@ export const TRASH_ITEMS = [
     composition: 'Zat Aktif Kimia Farmasi + Pengisi Sintetis',
     isTrap: true,
     isB3: true,
-    weightKg: 0.2,
+    weightKg: 0.05,
     icon: 'pill',
     clue: 'Tablet dan sirup obat yang sudah melewati tanggal kedaluwarsa',
     shortFeedback: 'Termasuk limbah B3 farmasi. Jangan dibuang sembarangan atau ke kloset.',
     misconception:
-      'Sering dibuang langsung ke tong sampah umum atau diguyur ke wastafel / kloset toilet.',
+      'Sering dibuang langsung ke tong sampah umum dalam kondisi utuh atau diguyur ke wastafel / kloset toilet.',
     recyclingImpact:
-      'Zat aktif antibiotik dan hormon obat yang meresap ke ekosistem air membunuh mikroorganisme pengurai dan menciptakan resistensi bakteri berbahaya pada lingkungan.',
+      'Zat aktif antibiotik dan bahan kimia obat yang masuk ke saluran air tidak tersaring sempurna dan dapat mencemari biota perairan serta memicu resistensi bakteri.',
     scientificFact:
-      'WHO mencatat pembuangan obat sembarangan berkontribusi langsung pada krisis antimicrobial resistance (AMR) global yang mencemari rantai makanan dan biota air tawar.',
+      'Pembuangan antibiotik dan zat aktif farmasi ke lingkungan perairan berkontribusi pada penyebaran resistensi antimikroba (AMR) yang menjadi perhatian kesehatan global.',
     actionTip:
-      'Keluarkan obat dari blister, hancurkan, campur ampas kopi/tanah, lalu setor ke drop box obat di Puskesmas atau BPOM terdekat.',
+      'Setor obat kedaluwarsa secara utuh ke drop box obat di apotek/Puskesmas/program BPOM. Jika tidak tersedia, keluarkan dari kemasan, hancurkan, campur ampas kopi/tanah dalam wadah tertutup sebelum masuk residu.',
   },
   {
     id: 'botol-isi-air',
@@ -146,18 +146,18 @@ export const TRASH_ITEMS = [
     composition: 'Plastik PET + Residu Cairan Manis/Air',
     isTrap: true,
     isB3: false,
-    weightKg: 0.45,
+    weightKg: 0.35,
     icon: 'bottle-water',
     clue: 'Botol plastik minuman kemasan yang masih ada sisa airnya',
-    shortFeedback: 'Kosongkan dan keringkan cairan terlebih dahulu sebelum masuk daur ulang.',
+    shortFeedback: 'Masuk residu jika masih berisi air; kosongkan dulu agar bisa didaur ulang.',
     misconception:
       'Langsung dimasukkan ke tong kuning tanpa dikosongkan karena merasa bahan luarnya tetap plastik.',
     recyclingImpact:
-      'Cairan yang tertinggal di dalam botol menambah bobot palsu, membusuk di gudang sortir, merusak mesin pencacah daur ulang, dan membuat seluruh bal plastik terinfeksi jamur.',
+      'Cairan yang tertinggal di dalam botol menambah bobot semu, membasahi kertas/kardus lain di tong daur ulang, dan berisiko ditolak fasilitas sortir. Solusinya bukan membuang botolnya ke residu, melainkan mengosongkannya terlebih dahulu.',
     scientificFact:
-      'Asosiasi Daur Ulang Plastik Indonesia (ADUPI) menyatakan botol berisi cairan akan langsung ditolak oleh pabrik daur ulang otomatis karena sensor berat dan optik membacanya sebagai kontaminan.',
+      'Fasilitas daur ulang plastik menuntut wadah dalam kondisi kosong dan kering agar cairan tidak memicu jamur, bau, atau merusak kualitas cacahan plastik.',
     actionTip:
-      'Selalu kosongkan isinya, bilas sebentar, dan remas botol hingga pipih sebelum masuk tong daur ulang.',
+      'Selalu habiskan atau kosongkan airnya, bilas singkat jika manis, dan remas botol hingga pipih agar siap masuk Tong Kuning (Daur Ulang).',
   },
   {
     id: 'tisu-bekas',
@@ -166,18 +166,18 @@ export const TRASH_ITEMS = [
     composition: 'Serat Selulosa Daur Ulang Pendek + Cairan/Kotoran',
     isTrap: true,
     isB3: false,
-    weightKg: 0.05,
+    weightKg: 0.01,
     icon: 'layers',
     clue: 'Tisu pembersih muka atau mulut setelah makan',
     shortFeedback: 'Serat tisu terlalu pendek dan kotor sehingga tidak dapat didaur ulang.',
     misconception:
       'Sering dikira Hijau (Organik) karena terbuat dari pohon atau dikira Kuning (Kertas).',
     recyclingImpact:
-      'Serat kertas tisu sudah terlalu pendek karena melalui proses daur ulang berulang, serta mengandung bakteri/kotoran sehingga tidak bisa diproses kembali menjadi kertas baru.',
+      'Serat kertas tisu sudah terlalu pendek dan lemah, serta mengandung kotoran/minyak/bakteri sehingga tidak memenuhi syarat higienis untuk didaur ulang menjadi kertas baru.',
     scientificFact:
-      'Tisu toilet dan tisu wajah dirancang agar mudah larut atau terurai seratnya saat basah, sehingga bubur kertas daur ulang tidak mampu mengikat kembali serat mikro tisu tersebut.',
+      'Kertas tisu dirancang agar mudah hancur seratnya saat terkena air, sehingga tidak dapat membentuk ikatan serat baru pada proses daur ulang kertas.',
     actionTip:
-      'Gunakan sapu tangan kain yang bisa dicuci ulang untuk mengeringkan tangan atau menyeka keringat.',
+      'Gunakan sapu tangan atau serbet kain yang bisa dicuci ulang untuk mengurangi pemakaian tisu sekali pakai.',
   },
   {
     id: 'kulit-pisang',
@@ -186,17 +186,17 @@ export const TRASH_ITEMS = [
     composition: 'Bahan Organik Alami Kaya Kalium & Fosfor',
     isTrap: false,
     isB3: false,
-    weightKg: 0.2,
+    weightKg: 0.12,
     icon: 'banana',
     clue: 'Kulit buah pisang matang setelah dimakan',
     shortFeedback: 'Sampah organik alami yang mudah terurai menjadi pupuk kompos.',
     misconception:
-      'Kadang dibuang sembarangan di pinggir jalan karena dianggap lekas membusuk sendiri.',
+      'Kadang dibuang campur ke plastik sampah atau pinggir jalan karena dianggap cepat membusuk sendiri.',
     recyclingImpact:
-      'Jika dipilah ke tong organik, kulit pisang akan membusuk menjadi pupuk kompos berkualitas tinggi yang menyuburkan tanah dalam waktu singkat.',
+      'Jika dipilah ke tong organik, kulit pisang akan terurai menjadi pupuk kompos berkualitas yang menyuburkan tanah dalam waktu singkat.',
     scientificFact:
-      'Kulit pisang mengandung hingga 42% kalium dan fosfor alami yang merupakan nutrisi esensial bagi mikroorganisme tanah.',
-    actionTip: 'Jadikan bahan pembuatan eco-enzyme atau masukkan ke lubang biopori pekarangan rumah.',
+      'Kulit pisang mengandung unsur hara alami seperti kalium dan fosfor yang bermanfaat bagi pertumbuhan tanaman dan aktivitas mikroorganisme tanah.',
+    actionTip: 'Jadikan bahan pembuatan eco-enzyme atau masukkan ke komposter / lubang biopori rumah.',
   },
   {
     id: 'sisa-nasi',
@@ -205,16 +205,16 @@ export const TRASH_ITEMS = [
     composition: 'Karbohidrat, Serat Nabati & Air Alami',
     isTrap: false,
     isB3: false,
-    weightKg: 0.35,
+    weightKg: 0.25,
     icon: 'utensils',
     clue: 'Sisa makanan lauk pauk dan nasi dari piring makan',
-    shortFeedback: 'Sisa makanan organik kaya hara, cocok dijadikan kompos atau maggot.',
+    shortFeedback: 'Sisa makanan organik kaya hara, cocok dijadikan kompos atau pakan maggot.',
     misconception:
-      'Sering dianggap sampah sepele padahal jika bercampur plastik di TPA tertutup akan menghasilkan gas metana berbahaya.',
+      'Sering dianggap sampah sepele padahal jika menumpuk di TPA tanpa oksigen akan menghasilkan gas metana.',
     recyclingImpact:
-      'Sangat cocok untuk pakan maggot BSF (Black Soldier Fly) atau pupuk kompos aerobik kaya hara dalam hitungan hari.',
+      'Sangat cocok diolah menjadi pakan larva BSF (maggot) atau pupuk kompos aerobik kaya hara.',
     scientificFact:
-      'Sampah makanan yang membusuk tanpa oksigen di TPA menghasilkan gas metana (CH4) yang 28 kali lebih kuat mempercepat pemanasan global dibanding CO2.',
+      'Sampah makanan yang membusuk secara anaerobik (tanpa oksigen) di TPA menghasilkan gas metana (CH4) yang memiliki potensi pemanasan global jauh lebih kuat dibanding CO2.',
     actionTip: 'Ambil porsi makan secukupnya untuk mencegah timbulan sisa makanan sejak awal.',
   },
   {
@@ -224,16 +224,16 @@ export const TRASH_ITEMS = [
     composition: 'Polyethylene Terephthalate (PET) Kode 1',
     isTrap: false,
     isB3: false,
-    weightKg: 0.08,
+    weightKg: 0.03,
     icon: 'wine',
     clue: 'Botol plastik air mineral bening tanpa label, sudah kosong dan kering',
     shortFeedback: 'Plastik PET bersih dan kering memiliki nilai daur ulang sangat tinggi.',
     misconception:
-      'Kadang dianggap sampah remeh padahal merupakan plastik bernilai daur ulang paling tinggi di industri sirkular.',
+      'Kadang dianggap sampah remeh padahal merupakan jenis plastik yang paling luas diserap oleh industri daur ulang.',
     recyclingImpact:
-      'Dapat dicacah menjadi serpihan (flakes) dan dipintal menjadi serat dakron untuk jaket, tas, atau botol daur ulang baru (bottle-to-bottle).',
+      'Dapat dicacah menjadi serpihan (flakes) bersih untuk diolah kembali menjadi serat poliester tekstil, kemasan baru, atau produk plastik lainnya.',
     scientificFact:
-      'Mendaur ulang 1 ton botol plastik PET menghemat hingga 3.8 barel minyak bumi dan memangkas 1.5 ton emisi gas rumah kaca.',
+      'Polimer PET (kode 1) memiliki kualitas serat dan stabilitas tinggi sehingga daur ulangnya menghemat bahan baku minyak bumi serta energi dibanding memproduksi plastik baru.',
     actionTip: 'Lepas label plastiknya dan remas hingga pipih untuk menghemat ruang tong sampah.',
   },
   {
@@ -243,17 +243,17 @@ export const TRASH_ITEMS = [
     composition: 'Aluminium Murni 100% Recyclable',
     isTrap: false,
     isB3: false,
-    weightKg: 0.05,
+    weightKg: 0.02,
     icon: 'cup-soda',
     clue: 'Kaleng soda aluminium kosong dan bersih',
-    shortFeedback: 'Aluminium 100% dapat didaur ulang tanpa batas kualitas berkurang.',
+    shortFeedback: 'Aluminium dapat didaur ulang berulang kali tanpa penurunan kualitas.',
     misconception:
-      'Sering dikira sampah residu karena berupa logam keras yang sulit terurai.',
+      'Sering dikira sampah residu karena berupa logam keras yang tidak bisa terurai di tanah.',
     recyclingImpact:
-      'Aluminium dapat didaur ulang tanpa batas waktu tanpa penurunan kualitas logam sama sekali.',
+      'Aluminium dapat dilebur dan didaur ulang berulang kali tanpa kehilangan kekuatan maupun kualitas logamnya.',
     scientificFact:
-      'Mendaur ulang satu kaleng aluminium menghemat energi listrik hingga 95% dibandingkan memproses aluminium baru dari tambang bijih bauksit.',
-    actionTip: 'Bilas sisa minuman manis dan injak hingga pipih sebelum disetor ke bank sampah.',
+      'Mendaur ulang aluminium bekas membutuhkan energi listrik yang jauh lebih hemat dibandingkan menambang dan memurnikan aluminium baru dari bijih bauksit.',
+    actionTip: 'Bilas sisa minuman manis dan pipihkan kaleng sebelum disetor ke bank sampah.',
   },
   {
     id: 'kardus-kering',
@@ -262,16 +262,16 @@ export const TRASH_ITEMS = [
     composition: 'Karton Kraft Bergelombang (OCC)',
     isTrap: false,
     isB3: false,
-    weightKg: 0.5,
+    weightKg: 0.35,
     icon: 'package',
     clue: 'Kardus boks pengiriman barang belanja online yang bersih dan tidak basah',
     shortFeedback: 'Kardus bersih dan kering adalah bahan baku daur ulang bernilai tinggi.',
     misconception:
-      'Kadang dibiarkan kehujanan di luar ruangan sehingga membusuk dan rusak.',
+      'Kadang dibiarkan kehujanan di luar ruangan sehingga basah, berjamur, dan tidak lagi laku didaur ulang.',
     recyclingImpact:
-      'Mudah diproses kembali menjadi lembaran kardus kemasan baru hingga 5-7 siklus daur ulang.',
+      'Mudah diproses kembali menjadi lembaran kardus kemasan baru hingga beberapa siklus daur ulang selama seratnya masih panjang dan kering.',
     scientificFact:
-      'Industri logistik modern mengandalkan lebih dari 80% bahan baku kardus dari hasil daur ulang box bekas yang bersih dan kering.',
+      'Sebagian besar kardus kemasan industri modern memanfaatkan bahan baku serat kertas daur ulang dari boks bekas yang bersih dan kering.',
     actionTip: 'Lepas selotip plastik lakban, lipat hingga pipih, dan simpan di tempat kering.',
   },
   {
@@ -281,18 +281,18 @@ export const TRASH_ITEMS = [
     composition: 'Kertas Kasa + Benang Nilon + Staples Logam',
     isTrap: true,
     isB3: false,
-    weightKg: 0.02,
+    weightKg: 0.01,
     icon: 'coffee',
     clue: 'Kantong teh celup setelah diseduh air panas',
-    shortFeedback: 'Kantong teh komersial mengandung plastik sintetis dan staples logam.',
+    shortFeedback: 'Kantong teh komersial sering mengandung plastik penyegel dan staples logam.',
     misconception:
       'Sering dikira 100% Organik karena berisi daun teh alami yang aman untuk tanah.',
     recyclingImpact:
-      'Sebagian besar kantong teh komersial disegel menggunakan plastik polipropilena tipis dan staples logam kecil yang tidak bisa terurai di komposter.',
+      'Banyak kantong teh komersial disegel menggunakan polimer plastik (polipropilena) atau nilon serta staples logam kecil yang tidak terurai sempurna di komposter.',
     scientificFact:
-      'Penelitian McGill University menemukan bahwa satu kantong teh berbahan plastik sintetis melepaskan sekitar 11.6 miliar partikel mikroplastik ke dalam cangkir saat diseduh.',
+      'Kantong teh berbahan plastik sintetis dapat melepaskan partikel mikroplastik saat diseduh dengan air panas dan meninggalkan residu plastik di tanah kompos.',
     actionTip:
-      'Sobek kantongnya: tuang ampas daun teh ke tong organik, buang kantong dan staplesnya ke tong residu.',
+      'Sobek kantongnya: tuang ampas daun teh ke tong organik, buang kantong sintetis dan staplesnya ke tong residu.',
   },
   {
     id: 'daun-kering',
@@ -301,35 +301,35 @@ export const TRASH_ITEMS = [
     composition: 'Lignin & Selulosa Alami (Unsur Karbon Tinggi)',
     isTrap: false,
     isB3: false,
-    weightKg: 0.4,
+    weightKg: 0.25,
     icon: 'leaf',
     clue: 'Guguran daun kering dan ranting pohon dari halaman',
     shortFeedback: 'Sampah daun alami adalah penyeimbang karbon terbaik untuk kompos.',
     misconception:
       'Banyak warga yang masih terbiasa membakar daun kering di pekarangan rumah.',
     recyclingImpact:
-      'Merupakan bahan "unsur cokelat" penting dalam proses pembuatan kompos seimbang bersama sisa sayur dapur.',
+      'Merupakan bahan "unsur cokelat" (karbon) penting untuk menyeimbangkan kelembapan kompos bersama sisa sayur dapur.',
     scientificFact:
-      'Membakar sampah dedaunan melepaskan partikel PM2.5 beracun dan karbon monoksida yang mengancam saluran pernapasan warga sekitar.',
-    actionTip: 'Kumpulkan dan jadikan mulsa alami penutup tanah pot tanaman agar tetap lembap.',
+      'Membakar sampah dedaunan melepaskan partikel halus (PM2.5), asap, dan karbon monoksida yang berbahaya bagi saluran pernapasan.',
+    actionTip: 'Kumpulkan untuk campuran kompos atau jadikan mulsa alami penutup tanah pot tanaman.',
   },
   {
     id: 'pecahan-cermin',
     name: 'Pecahan Cermin / Kaca Jendela',
     category: 'residu',
-    composition: 'Kaca Silikat + Lapisan Nitrat Perak Pelapis',
+    composition: 'Kaca Silikat + Lapisan Pelapis Perak/Logam',
     isTrap: true,
     isB3: false,
-    weightKg: 0.6,
+    weightKg: 0.4,
     icon: 'sparkles',
     clue: 'Pecahan cermin rias yang retak atau kaca jendela',
-    shortFeedback: 'Titik lelehnya berbeda dan merusak tungku daur ulang botol kaca biasa.',
+    shortFeedback: 'Komposisi dan lapisan pelapisnya merusak tungku daur ulang botol kaca.',
     misconception:
       'Sering dikira Kuning (Daur Ulang) karena berbahan kaca seperti botol kecap/sirup.',
     recyclingImpact:
-      'Kaca jendela dan cermin memiliki titik leleh kimia yang berbeda dengan kaca botol kemasan biasa, sehingga dapat merusak tungku peleburan pabrik daur ulang.',
+      'Kaca jendela dan cermin memiliki komposisi kimia, lapisan pelapis (perak/logam), serta suhu leleh yang berbeda dengan kaca botol kemasan, sehingga dapat merusak batch peleburan.',
     scientificFact:
-      'Pabrik daur ulang kaca botol (cullet) hanya menerima wadah kaca minuman/makanan; kontaminasi cermin dapat menggagalkan seluruh wadah leburan ratusan kilogram.',
+      'Fasilitas daur ulang kaca kemasan (cullet) memisahkan kaca lembaran dan cermin karena perbedaan titik leleh dan kontaminasi bahan pelapisnya.',
     actionTip:
       'Bungkus pecahan cermin dengan koran/kardus tebal dan beri tanda peringatan sebelum dibuang ke tong residu agar tidak melukai petugas kebersihan.',
   },
@@ -340,18 +340,18 @@ export const TRASH_ITEMS = [
     composition: 'Plastik Poliester Berlapis Aluminium Foil Tipis',
     isTrap: true,
     isB3: false,
-    weightKg: 0.03,
+    weightKg: 0.02,
     icon: 'shopping-bag',
     clue: 'Bungkus keripik kentang dengan bagian dalam perak mengilap',
     shortFeedback: 'Kemasan multilayer (plastik + foil perak) tidak dapat didaur ulang biasa.',
     misconception:
       'Sering dikira plastik daur ulang (kuning) karena bentuk luarnya plastik lentur.',
     recyclingImpact:
-      'Teknologi daur ulang mekanis biasa tidak mampu memisahkan laminasi plastik dan lapisan aluminium mikro yang dipress erat.',
+      'Teknologi daur ulang mekanis biasa tidak mampu memisahkan laminasi plastik dan lapisan aluminium mikro yang direkatkan erat.',
     scientificFact:
-      'Kemasan multi-lapis (multilayer sachet) menjadi salah satu penyumbang sampah abadi terbesar di laut karena butuh lebih dari 400 tahun untuk terdegradasi.',
+      'Kemasan multi-lapis (multilayer sachet) membutuhkan waktu ratusan tahun untuk terdegradasi di lingkungan dan menjadi pencemar persisten di perairan.',
     actionTip:
-      'Kumpulkan bungkus sachet kering dan bersih untuk dijadikan bahan baku ecobrick atau bahan semen daur ulang alternatif.',
+      'Kumpulkan bungkus sachet kering dan bersih untuk program pengumpulan khusus atau kurangi pembelian kemasan sachet.',
   },
   {
     id: 'cangkang-telur',
@@ -360,16 +360,16 @@ export const TRASH_ITEMS = [
     composition: 'Kalsium Karbonat Alami (CaCO3)',
     isTrap: false,
     isB3: false,
-    weightKg: 0.1,
+    weightKg: 0.06,
     icon: 'egg',
     clue: 'Kulit telur ayam sisa memasak di dapur',
-    shortFeedback: 'Sumber kalsium organik alami yang sangat baik untuk menyuburkan tanah.',
+    shortFeedback: 'Sumber kalsium organik alami yang baik untuk menyuburkan tanah.',
     misconception: 'Dikira sampah keras yang tidak dapat terurai oleh mikroba tanah.',
     recyclingImpact:
-      'Sumber kalsium organik terbaik yang memperkuat batang tanaman dan menetralkan keasaman tanah komposting.',
+      'Menambah mineral kalsium pada kompos dan membantu menyeimbangkan keasaman tanah.',
     scientificFact:
-      'Cangkang telur mengandung 95% kalsium karbonat yang juga berfungsi mengusir hama siput secara alami di kebun pekarangan.',
-    actionTip: 'Remas cangkang telur hingga serpihan kecil sebelum dicampur ke pot tanaman.',
+      'Cangkang telur sebagian besar tersusun dari kalsium karbonat (CaCO3) alami yang dapat terurai perlahan dan memperkaya mineral tanah.',
+    actionTip: 'Remas cangkang telur hingga menjadi serpihan kecil sebelum dicampur ke kompos atau pot tanaman.',
   },
   {
     id: 'lampu-neon',
@@ -378,37 +378,37 @@ export const TRASH_ITEMS = [
     composition: 'Tabung Kaca + Uap Gas Merkuri B3',
     isTrap: true,
     isB3: true,
-    weightKg: 0.25,
+    weightKg: 0.15,
     icon: 'lamp',
     clue: 'Bohlam atau lampu neon spiral yang sudah mati',
     shortFeedback: 'Limbah B3 beracun karena mengandung uap merkuri berbahaya.',
     misconception:
       'Dibuang sembarangan ke tong daur ulang kaca atau tong sampah umum tanpa pelindung.',
     recyclingImpact:
-      'Jika bohlam atau tabung pecah, uap merkuri beracun menguap ke udara dan sangat berbahaya jika terhirup paru-paru anak-anak atau petugas kebersihan.',
+      'Jika bohlam atau tabung pecah, uap merkuri beracun dapat menguap ke udara atau mencemari tanah dan sangat berbahaya bagi kesehatan petugas maupun warga.',
     scientificFact:
-      'Merkuri merupakan neurotoksin berat yang merusak sistem saraf otak. Satu tabung neon mengandung cukup merkuri untuk mencemari air hingga puluhan ribu galon.',
+      'Lampu neon/CFL mengandung merkuri (neurotoksin) dan dikategorikan sebagai sampah mengandung B3 dalam PP No. 27 Tahun 2020 sehingga tidak boleh dicampur dengan kaca daur ulang biasa.',
     actionTip:
-      'Simpan dalam kardus bawaannya, rekatkan dengan isolasi, dan bawa ke tempat pengelolaan limbah B3 resmi.',
+      'Simpan dalam kardus bawaannya, rekatkan dengan isolasi agar tidak pecah, dan serahkan ke titik pengumpulan limbah B3 resmi.',
   },
   {
     id: 'styrofoam-box',
     name: 'Styrofoam Wadah Makanan',
     category: 'residu',
-    composition: 'Expanded Polystyrene (PS Foam - 95% Udara)',
+    composition: 'Expanded Polystyrene (PS Foam)',
     isTrap: true,
     isB3: false,
-    weightKg: 0.05,
+    weightKg: 0.03,
     icon: 'box',
-    clue: 'Wadah kotak makanan putih styrofoam bekas seblak/mie',
-    shortFeedback: 'Styrofoam sangat rapuh, sulit didaur ulang lokal, dan jadi sampah abadi.',
+    clue: 'Wadah kotak makanan putih styrofoam bekas makanan',
+    shortFeedback: 'Styrofoam sangat rapuh, sulit didaur ulang lokal, dan mudah jadi mikroplastik.',
     misconception:
       'Sering dikira plastik yang mudah didaur ulang bersama botol plastik.',
     recyclingImpact:
-      'Volume sangat besar namun bobot sangat ringan sehingga biaya transportasi daur ulang tidak ekonomis. Sangat rapuh dan mudah hancur menjadi serpihan mikroplastik di sungai.',
+      'Volumenya besar namun bobotnya sangat ringan dan sering terkontaminasi minyak makanan sehingga tidak ekonomis didaur ulang dan mudah hancur menjadi serpihan di lingkungan.',
     scientificFact:
-      'Styrofoam dibuat dari stirena dan benzena yang karsinogenik dan diperkirakan tidak akan pernah terurai secara alami selama ratusan tahun di alam terbuka.',
-    actionTip: 'Hindari penggunaan styrofoam dengan membawa kotak makan (mistar) sendiri dari rumah.',
+      'Styrofoam adalah busa polistirena (EPS) yang terbuat dari monomer stirena; strukturnya sangat sulit terurai secara alami dan mudah pecah menjadi mikroplastik.',
+    actionTip: 'Hindari penggunaan styrofoam dengan membawa wadah makan guna ulang sendiri dari rumah.',
   },
   {
     id: 'botol-kaca-sirup',
@@ -417,17 +417,17 @@ export const TRASH_ITEMS = [
     composition: 'Kaca Soda-Lime Bersih 100% Recyclable',
     isTrap: false,
     isB3: false,
-    weightKg: 0.45,
+    weightKg: 0.35,
     icon: 'glass-water',
     clue: 'Botol kaca bekas sirup atau kecap yang sudah dibilas bersih',
     shortFeedback: 'Wadah kaca bersih dapat dilebur kembali menjadi botol baru berkali-kali.',
     misconception:
-      'Sering dianggap sampah berbahaya padahal wadah kaca bersih adalah material paling ramah daur ulang tanpa batas.',
+      'Sering dianggap sampah residu padahal wadah kaca bersih dapat didaur ulang tanpa penurunan kualitas material.',
     recyclingImpact:
-      'Dapat dilebur kembali menjadi botol baru berkali-kali tanpa penurunan kualitas kaca sama sekali.',
+      'Dapat dilebur kembali menjadi botol baru berulang kali tanpa mengurangi kejernihan maupun kekuatan kaca.',
     scientificFact:
-      'Menggunakan kaca daur ulang menghemat 30% konsumsi energi tungku peleburan pabrik botol dibandingkan menggunakan pasir kuarsa tambang baru.',
-    actionTip: 'Bilas bersih sisa sirup manis dan lepas tutup logamnya secara terpisah.',
+      'Menggunakan kaca daur ulang (cullet) menghemat energi tungku peleburan pabrik botol dibandingkan melebur bahan baku pasir kuarsa baru.',
+    actionTip: 'Bilas bersih sisa sirup/kecap dan pisahkan tutup logamnya sebelum masuk tong daur ulang.',
   },
   {
     id: 'popok-bayi',
@@ -436,17 +436,17 @@ export const TRASH_ITEMS = [
     composition: 'Super Absorbent Polymer (SAP) + Plastik + Limbah Biologis',
     isTrap: false,
     isB3: false,
-    weightKg: 0.3,
+    weightKg: 0.2,
     icon: 'baby',
     clue: 'Diaper sekali pakai bekas yang sudah terisi kotoran',
     shortFeedback: 'Limbah residu biologis kotor dengan polimer kimia yang sulit terurai.',
     misconception:
-      'Ada yang membuangnya ke sungai atau membungkusnya rapat lalu dibuang sembarangan.',
+      'Ada yang membuangnya ke sungai atau membuangnya terbuka tanpa membilas kotoran padat.',
     recyclingImpact:
-      'Merupakan limbah biologis rumah tangga yang membawa jutaan kuman patogen serta gel plastik sintetis yang sulit terurai.',
+      'Merupakan limbah higienis rumah tangga yang membawa bakteri patogen serta gel polimer sintetis yang tidak dapat didaur ulang secara konvensional.',
     scientificFact:
-      'Popok bayi sekali pakai membutuhkan waktu hingga 500 tahun untuk terurai di alam liar dan menjadi ancaman utama kualitas air sungai perkotaan.',
-    actionTip: 'Bilas kotoran padat ke kloset, gulung popok dengan rapi, ikat dalam kantong residu tertutup.',
+      'Popok sekali pakai mengandung polimer penyerap sintetis (SAP) dan lapisan plastik yang membutuhkan waktu ratusan tahun untuk terurai di alam.',
+    actionTip: 'Bilas kotoran padat ke kloset, gulung popok dengan rapi, dan ikat dalam kantong residu tertutup.',
   },
   {
     id: 'sedotan-plastik',
@@ -457,15 +457,15 @@ export const TRASH_ITEMS = [
     isB3: false,
     weightKg: 0.01,
     icon: 'slash',
-    clue: 'Sedotan plastik kecil dari gelas minuman dingin es teh',
-    shortFeedback: 'Ukurannya terlalu kecil dan mudah menyumbat mesin sortir daur ulang.',
+    clue: 'Sedotan plastik kecil dari gelas minuman dingin',
+    shortFeedback: 'Ukurannya terlalu kecil dan mudah lolos atau menyumbat mesin sortir.',
     misconception:
       'Sering dimasukkan ke tong kuning daur ulang karena bahannya plastik polipropilena.',
     recyclingImpact:
-      'Ukurannya yang sangat tipis dan ringan membuatnya lolos atau tersangkut pada jeruji saringan mesin sortir daur ulang otomatis.',
+      'Ukurannya yang sangat tipis dan ringan membuatnya lolos dari saringan atau tersangkut pada mesin sortir daur ulang otomatis.',
     scientificFact:
-      'Sedotan plastik adalah salah satu dari 10 sampah terbanyak yang ditemukan dalam aksi bersih-bersih pantai global dan sering tertelan satwa laut.',
-    actionTip: 'Tolak sedotan plastik saat memesan minuman dingin, atau gunakan sedotan stainless steel.',
+      'Karena dimensi dan bobotnya yang sangat kecil, sedotan plastik hampir tidak pernah terserap oleh sistem daur ulang mekanis konvensional dan sering mencemari pesisir.',
+    actionTip: 'Tolak sedotan plastik saat memesan minuman, atau gunakan sedotan guna ulang.',
   },
   {
     id: 'tulang-ayam',
@@ -474,17 +474,17 @@ export const TRASH_ITEMS = [
     composition: 'Kalsium Fosfat & Kolagen Hewani Alami',
     isTrap: false,
     isB3: false,
-    weightKg: 0.2,
+    weightKg: 0.15,
     icon: 'bone',
     clue: 'Sisa tulang ayam goreng atau duri ikan setelah makan',
-    shortFeedback: 'Materi organik kaya fosfor alami yang dapat diurai mikroba tanah.',
+    shortFeedback: 'Materi organik alami, namun perlu komposter tertutup atau maggot BSF.',
     misconception:
       'Kadang dikira sampah residu karena teksturnya keras seperti batu.',
     recyclingImpact:
-      'Tetap merupakan materi biologis yang dapat terurai oleh mikroba tanah dan sangat kaya unsur hara fosfor bagi tanaman.',
+      'Secara biologis tetap merupakan materi organik, tetapi jika dibuang di komposter pot terbuka dapat memicu bau busuk dan mengundang hama.',
     scientificFact:
-      'Tepung tulang hewani adalah salah satu bahan baku pupuk organik terbaik untuk merangsang pertumbuhan akar tanaman.',
-    actionTip: 'Campurkan ke dalam komposter ember tumpuk atau biopori di pekarangan rumah.',
+      'Tulang dan sisa protein hewani kaya akan fosfor dan kalsium yang dapat diurai lebih efektif melalui pengomposan tertutup rapat, biopori dalam, atau larva BSF.',
+    actionTip: 'Masukkan ke komposter tertutup rapat, lubang biopori dalam, atau pakan maggot BSF (hindari komposter terbuka).',
   },
   {
     id: 'masker-medis',
@@ -493,16 +493,16 @@ export const TRASH_ITEMS = [
     composition: 'Kain Non-Woven Spunbond Polipropilena + Kawat Hidung',
     isTrap: true,
     isB3: false,
-    weightKg: 0.04,
+    weightKg: 0.01,
     icon: 'shield-alert',
     clue: 'Masker 3 lapis medis setelah dipakai bepergian',
     shortFeedback: 'Bahan polimer sintetis non-woven dan membawa risiko bakteri/virus.',
     misconception: 'Dikira berbahan kain katun atau kertas tisu biasa.',
     recyclingImpact:
-      'Mengandung kawat logam tersembunyi dan berpotensi membawa droplet virus atau bakteri infeksius sehingga dilarang dicampur ke daur ulang biasa.',
+      'Mengandung kawat logam tersembunyi serta berpotensi membawa droplet infeksius sehingga tidak boleh dicampur ke jalur daur ulang plastik biasa.',
     scientificFact:
-      'Masker medis terbuat dari polimer mikroplastik yang terurai menjadi serat mikro mematikan bagi ikan jika terhanyut ke saluran air laut.',
-    actionTip: 'Gunting tali masker sebelum dibuang ke tong residu untuk mencegah satwa terjerat.',
+      'Masker medis terbuat dari serat polimer sintetis polipropilena yang dapat terpecah menjadi mikroplastik bila terlepas ke lingkungan.',
+    actionTip: 'Lipat bagian dalam masker, gunting talinya agar tidak menjerat satwa, lalu buang ke tong residu tertutup.',
   },
   {
     id: 'kertas-hvs',
@@ -511,17 +511,17 @@ export const TRASH_ITEMS = [
     composition: 'Serat Selulosa Kayu Murni (White Paper)',
     isTrap: false,
     isB3: false,
-    weightKg: 0.3,
+    weightKg: 0.25,
     icon: 'file-text',
     clue: 'Tumpukan kertas dokumen atau buku tulis bekas yang bersih dan kering',
     shortFeedback: 'Kertas bersih dan kering bernilai daur ulang sangat tinggi.',
     misconception:
       'Sering dibakar bersama sampah pekarangan karena dianggap praktis lenyap.',
     recyclingImpact:
-      'Material daur ulang paling dicari pabrik kertas untuk diproses kembali menjadi buku tulis dan karton kemasan baru.',
+      'Material daur ulang bernilai tinggi untuk diproses kembali menjadi kertas tulis, tisu baru, maupun karton kemasan.',
     scientificFact:
-      'Mendaur ulang 1 ton kertas HVS menyelamatkan sekitar 17 pohon dewasa dan 26.000 liter air bersih.',
-    actionTip: 'Lepas klip staples logam dan pastikan kertas dalam kondisi kering.',
+      'Mendaur ulang kertas HVS bersih menghemat penebangan pohon, konsumsi air bersih, serta energi produksi secara signifikan dibanding membuat kertas dari pulp kayu baru.',
+    actionTip: 'Lepas klip staples logam atau spiral kawatnya dan pastikan kertas tetap kering.',
   },
   {
     id: 'botol-hdpe',
@@ -530,17 +530,17 @@ export const TRASH_ITEMS = [
     composition: 'High-Density Polyethylene (HDPE Kode 2)',
     isTrap: false,
     isB3: false,
-    weightKg: 0.18,
+    weightKg: 0.12,
     icon: 'spray-can',
-    clue: 'Jerigen kecil atau botol sabun lantai plastik tebal yang sudah kosong',
+    clue: 'Botol sabun atau pembersih lantai plastik tebal yang sudah kosong dan dibilas',
     shortFeedback: 'Plastik HDPE tebal bernilai tinggi untuk didaur ulang setelah dibilas.',
     misconception:
       'Sering dikira B3 padahal wadah plastiknya sendiri sangat bernilai setelah dibilas bersih.',
     recyclingImpact:
-      'Plastik HDPE tebal memiliki ketahanan kimia tinggi dan sangat disukai pengolah daur ulang untuk dijadikan pipa paralon atau ember baru.',
+      'Plastik HDPE tebal memiliki ketahanan kimia tinggi dan sangat diminati pengolah daur ulang untuk dijadikan pipa, pot, atau ember plastik.',
     scientificFact:
-      'HDPE adalah salah satu jenis plastik paling stabil dan aman untuk didaur ulang secara mekanis berulang kali.',
-    actionTip: 'Bilas sisa sabun dengan air sebelum dimasukkan ke tong daur ulang.',
+      'HDPE (kode 2) merupakan salah satu polimer plastik paling stabil dan aman untuk didaur ulang secara mekanis berulang kali.',
+    actionTip: 'Bilas sisa sabun dengan air hingga bersih sebelum dimasukkan ke tong daur ulang.',
   },
   {
     id: 'spons-cuci',
@@ -549,18 +549,18 @@ export const TRASH_ITEMS = [
     composition: 'Busa Poliuretana Sintetis + Serat Abrasif Nilon',
     isTrap: true,
     isB3: false,
-    weightKg: 0.05,
+    weightKg: 0.02,
     icon: 'square',
     clue: 'Spons cuci piring kuning-hijau yang sudah menipis dan berbau',
     shortFeedback: 'Busa sintetis mudah rontok jadi mikroplastik dan tidak bisa didaur ulang.',
     misconception:
       'Sering dikira bisa terurai seperti spons alami atau didaur ulang bersama plastik.',
     recyclingImpact:
-      'Busa sintetis mudah hancur melepaskan ribuan serat mikroplastik ke saluran cuci dan tidak bisa dilebur kembali.',
+      'Busa sintetis bercampur kotoran dapur tidak dapat dilebur kembali dan melepaskan serpihan serat plastik mikro.',
     scientificFact:
-      'Spons dapur sintetis mengandung koloni bakteri tinggi dan menjadi sumber pelepasan mikroplastik primer langsung ke saluran air limbah domestik.',
+      'Spons dapur sintetis terbuat dari busa poliuretana dan nilon yang tidak terurai secara hayati serta dapat menjadi sumber pelepasan mikroplastik.',
     actionTip:
-      'Gunakan spons alami berbahan gambas (loofah) kering yang 100% dapat dikomposkan di kebun.',
+      'Pertimbangkan beralih ke spons alami berbahan gambas (loofah) atau sabut kelapa yang dapat dikomposkan.',
   },
   {
     id: 'kulit-jeruk',
@@ -569,18 +569,18 @@ export const TRASH_ITEMS = [
     composition: 'Serat Pektin Alami + Minyak Atsiri D-Limonene',
     isTrap: false,
     isB3: false,
-    weightKg: 0.2,
+    weightKg: 0.15,
     icon: 'citrus',
     clue: 'Kulit jeruk manis atau lemon segar sisa perasan',
     shortFeedback: 'Kulit buah organik sangat bagus untuk kompos dan cairan eco-enzyme.',
     misconception:
       'Sering dibuang ke kantong plastik sampah campur karena dianggap tak berguna.',
     recyclingImpact:
-      'Bahan terbaik pembuat cairan pembersih serbaguna alami (Eco-Enzyme) yang harum dan ramah lingkungan.',
+      'Dapat diolah menjadi kompos maupun cairan pembersih serbaguna alami (Eco-Enzyme) yang ramah lingkungan.',
     scientificFact:
-      'Minyak atsiri alami dalam kulit jeruk memiliki sifat antibakteri alami yang menghambat pertumbuhan jamur pembusuk di tanah.',
+      'Minyak atsiri D-limonene alami pada kulit jeruk membantu memberi aroma segar dan mendukung fermentasi pembuatan eco-enzyme.',
     actionTip:
-      'Rendam dengan gula merah dan air (rasio 3:1:10) selama 3 bulan untuk membuat cairan eco-enzyme.',
+      'Manfaatkan kulit buah segar untuk fermentasi eco-enzyme atau campurkan ke dalam komposter.',
   },
   {
     id: 'ampas-kopi',
@@ -589,7 +589,7 @@ export const TRASH_ITEMS = [
     composition: 'Serat Biji Kopi / Daun Teh Alami Kaya Nitrogen',
     isTrap: false,
     isB3: false,
-    weightKg: 0.1,
+    weightKg: 0.08,
     icon: 'coffee',
     clue: 'Bubuk ampas kopi hitam atau daun teh seduhan tanpa kantong',
     shortFeedback: 'Ampas kopi dan daun teh murni kaya nitrogen untuk kompos.',
@@ -598,7 +598,7 @@ export const TRASH_ITEMS = [
     recyclingImpact:
       'Jika dibuang ke wastafel dapat menyumbat pipa, sedangkan di komposter ampas kopi mempercepat aktivitas mikroba pengurai.',
     scientificFact:
-      'Ampas kopi mengandung sekitar 2% nitrogen beserta mineral kalium dan fosfor yang dibutuhkan bakteri kompos untuk mengurai sampah cokelat.',
+      'Ampas kopi mengandung unsur nitrogen (~2%) beserta mineral kalium dan fosfor yang membantu menyeimbangkan rasio karbon-nitrogen di kompos.',
     actionTip:
       'Campurkan ampas kopi dingin ke komposter rumah atau taburkan tipis di sekitar pangkal tanaman.',
   },
@@ -609,7 +609,7 @@ export const TRASH_ITEMS = [
     composition: 'Selulosa Nabati, Mineral & Senyawa Sulfur Alami',
     isTrap: false,
     isB3: false,
-    weightKg: 0.15,
+    weightKg: 0.1,
     icon: 'leaf',
     clue: 'Kulit bawang merah/putih dan bonggol sayur sisa memasak',
     shortFeedback: 'Sisa kupasan sayur dapur mudah terurai menjadi pupuk kompos.',
@@ -618,7 +618,7 @@ export const TRASH_ITEMS = [
     recyclingImpact:
       'Di TPA tertutup yang tercampur plastik, sisa sayur menghasilkan gas metana; di kompos, ia berubah menjadi humus penyubur tanah.',
     scientificFact:
-      'Kulit bawang mengandung antioksidan quercetin serta mineral kalium dan kalsium yang tetap bermanfaat setelah terurai dalam kompos.',
+      'Kulit bawang dan potongan sayur mengandung mineral kalium, kalsium, dan serat nabati yang cepat diuraikan oleh mikroorganisme pengompos.',
     actionTip:
       'Siapkan wadah kecil khusus di dapur untuk menampung sisa kupasan sayur sebelum masuk komposter.',
   },
@@ -629,7 +629,7 @@ export const TRASH_ITEMS = [
     composition: 'Karbohidrat Tepung, Ragi & Gula Alami',
     isTrap: false,
     isB3: false,
-    weightKg: 0.2,
+    weightKg: 0.15,
     icon: 'cookie',
     clue: 'Roti tawar atau kue basah berjamur yang sudah tidak layak makan',
     shortFeedback: 'Makanan basi tanpa plastik bisa diolah kompos atau pakan maggot.',
@@ -638,7 +638,7 @@ export const TRASH_ITEMS = [
     recyclingImpact:
       'Membusuk cepat dan memicu bau di TPA jika tercampur sampah anorganik, padahal sangat bernutrisi bagi larva pengurai BSF.',
     scientificFact:
-      'Larva Black Soldier Fly (maggot BSF) mampu mengurai limbah karbohidrat seperti roti basi hingga 70% lebih cepat dibanding pengomposan pasif.',
+      'Larva Black Soldier Fly (maggot BSF) mampu mengurai limbah karbohidrat seperti roti basi jauh lebih cepat dibanding pengomposan pasif.',
     actionTip:
       'Keluarkan roti basi dari plastik kemasannya terlebih dahulu sebelum dibuang ke tong organik.',
   },
@@ -649,7 +649,7 @@ export const TRASH_ITEMS = [
     composition: 'Serat Kayu / Bambu Alami Tanpa Lapisan Cat',
     isTrap: false,
     isB3: false,
-    weightKg: 0.05,
+    weightKg: 0.02,
     icon: 'utensils',
     clue: 'Tusuk sate atau sumpit bambu polos setelah dipakai makan',
     shortFeedback: 'Bambu alami tanpa cat atau plastik dapat terurai di komposter.',
@@ -658,7 +658,7 @@ export const TRASH_ITEMS = [
     recyclingImpact:
       'Berfungsi sebagai unsur karbon (sampah cokelat) untuk menjaga rongga udara di dalam tumpukan kompos.',
     scientificFact:
-      'Bambu alami tersusun atas selulosa dan lignin yang dapat diuraikan oleh jamur pengurai kayu menjadi bahan organik tanah.',
+      'Bambu alami tersusun atas selulosa dan lignin yang dapat diuraikan perlahan oleh jamur pengurai kayu menjadi bahan organik tanah.',
     actionTip:
       'Patahkan tusuk sate agar tidak melukai petugas kebersihan, lalu masukkan ke kompos atau lubang biopori.',
   },
@@ -669,16 +669,16 @@ export const TRASH_ITEMS = [
     composition: 'Polypropylene (PP Kode 5) Bersih Tanpa Tutup Foil',
     isTrap: false,
     isB3: false,
-    weightKg: 0.04,
+    weightKg: 0.02,
     icon: 'cup-soda',
     clue: 'Gelas plastik minuman bening yang sudah dibilas dan dikeringkan',
     shortFeedback: 'Gelas plastik PP bersih bernilai tinggi untuk dicacah jadi biji plastik.',
     misconception:
-      'Sering disamakan dengan gelas kopi kertas padahal plastik PP murni sangat mudah didaur ulang.',
+      'Sering disamakan dengan gelas kopi kertas padahal plastik PP murni mudah didaur ulang.',
     recyclingImpact:
       'Jika bersih dari sisa minuman dan plastik segel tutupnya, gelas PP dapat dilebur ulang menjadi pot tanaman atau wadah rumah tangga.',
     scientificFact:
-      'Plastik kode 5 (Polypropylene) memiliki titik leleh tinggi (~160°C) dan ketahanan mekanis baik untuk didaur ulang menjadi produk injeksi baru.',
+      'Plastik kode 5 (Polypropylene) memiliki stabilitas termal dan ketahanan mekanis yang baik untuk didaur ulang menjadi produk plastik injeksi baru.',
     actionTip:
       'Lepas segel plastik penutup dan sedotannya, lalu bilas gelas plastik sebelum masuk tong kuning.',
   },
@@ -689,16 +689,16 @@ export const TRASH_ITEMS = [
     composition: 'Serat Selulosa Kertas Cetak Kering',
     isTrap: false,
     isB3: false,
-    weightKg: 0.35,
+    weightKg: 0.25,
     icon: 'newspaper',
     clue: 'Tumpukan koran atau majalah bekas yang bersih dan tidak basah',
     shortFeedback: 'Koran dan majalah kering dapat didaur ulang menjadi karton atau kertas baru.',
     misconception:
       'Sering dikira tidak bisa didaur ulang karena bertinta cetak tebal.',
     recyclingImpact:
-      'Pabrik kertas memiliki tahap de-inking untuk memisahkan tinta cetak dari serat kertas sehingga dapat diolah ulang dengan efisien.',
+      'Pabrik kertas memiliki tahap pemisahan tinta (de-inking) dari serat kertas sehingga dapat diolah ulang dengan efisien.',
     scientificFact:
-      'Mendaur ulang kertas koran bekas menggunakan energi 40–60% lebih sedikit dibandingkan membuat bubur kertas dari kayu hutan baru.',
+      'Mendaur ulang kertas koran bekas menggunakan energi lebih sedikit dibandingkan membuat bubur kertas dari kayu hutan baru.',
     actionTip:
       'Ikat tumpukan koran dan majalah dalam kondisi kering sebelum disetor ke bank sampah.',
   },
@@ -709,16 +709,16 @@ export const TRASH_ITEMS = [
     composition: 'Baja Lapis Timah (Tinplate Steel) 100% Recyclable',
     isTrap: false,
     isB3: false,
-    weightKg: 0.3,
+    weightKg: 0.2,
     icon: 'package',
     clue: 'Kaleng bekas biskuit atau wadah makanan logam yang sudah kosong dan bersih',
     shortFeedback: 'Logam kaleng bersih dapat dilebur kembali tanpa menurunkan kualitasnya.',
     misconception:
       'Kadang dibuang ke residu karena dianggap besi rongsokan biasa yang tidak laku.',
     recyclingImpact:
-      'Kaleng baja sangat mudah dipisahkan di fasilitas sortir menggunakan magnet besar dan bernilai ekonomi tinggi.',
+      'Kaleng baja mudah dipisahkan di fasilitas sortir menggunakan magnet dan bernilai ekonomi untuk dilebur ulang.',
     scientificFact:
-      'Baja adalah material yang paling banyak didaur ulang di dunia dan dapat dilebur berulang kali tanpa kehilangan kekuatan strukturnya.',
+      'Baja adalah material logam yang dapat didaur ulang berulang kali di tungku peleburan tanpa kehilangan kekuatan strukturnya.',
     actionTip:
       'Manfaatkan ulang sebagai wadah penyimpanan barang di rumah, atau setor bersih ke bank sampah.',
   },
@@ -729,7 +729,7 @@ export const TRASH_ITEMS = [
     composition: 'Bubur Kertas Cetak Kering (Molded Pulp)',
     isTrap: false,
     isB3: false,
-    weightKg: 0.12,
+    weightKg: 0.08,
     icon: 'box',
     clue: 'Wadah karton tempat telur yang masih kering dan bebas noda pecah',
     shortFeedback: 'Karton wadah telur kering masih dapat diproses menjadi bubur kertas daur ulang.',
@@ -738,7 +738,7 @@ export const TRASH_ITEMS = [
     recyclingImpact:
       'Selama tidak terkena cairan telur mentah atau minyak, karton ini tetap bisa diolah kembali menjadi kemasan pelindung barang.',
     scientificFact:
-      'Molded pulp terbuat dari 100% serat kertas daur ulang yang dibentuk ulang dengan air tanpa perekat kimia sintetis.',
+      'Molded pulp terbuat dari serat kertas daur ulang yang dibentuk ulang dengan air tanpa perekat kimia sintetis.',
     actionTip:
       'Kembalikan karton telur yang masih utuh dan bersih ke penjual telur langganan agar bisa dipakai ulang.',
   },
@@ -749,7 +749,7 @@ export const TRASH_ITEMS = [
     composition: 'Plastik Mika/PP + Kontaminasi Minyak & Sisa Saus',
     isTrap: true,
     isB3: false,
-    weightKg: 0.08,
+    weightKg: 0.05,
     icon: 'box',
     clue: 'Kotak plastik makanan takeaway yang masih kotor berminyak dan bersaus',
     shortFeedback: 'Sisa minyak dan saus pada wadah plastik mencemari mesin dan batch daur ulang.',
@@ -758,7 +758,7 @@ export const TRASH_ITEMS = [
     recyclingImpact:
       'Minyak dan sisa makanan yang menempel pada plastik menarik hama, menimbulkan bau busuk, dan merusak kualitas pelet plastik daur ulang.',
     scientificFact:
-      'Fasilitas daur ulang membutuhkan bahan baku bersih; kontaminasi lemak makanan menurunkan mutu polimer daur ulang hingga tidak dapat diproses.',
+      'Fasilitas daur ulang membutuhkan bahan baku bersih; kontaminasi lemak makanan menurunkan mutu polimer daur ulang hingga sering ditolak.',
     actionTip:
       'Cuci bersih wadah plastik dengan sabun hingga kesat sebelum masuk daur ulang, atau masukkan ke residu jika sulit dibersihkan.',
   },
@@ -769,14 +769,14 @@ export const TRASH_ITEMS = [
     composition: 'Film Plastik HDPE Tipis + Kontaminasi Air/Kotoran',
     isTrap: true,
     isB3: false,
-    weightKg: 0.03,
+    weightKg: 0.01,
     icon: 'shopping-bag',
     clue: 'Kantong plastik belanja tipis yang basah atau terkena sisa sayur dan daging',
     shortFeedback: 'Plastik kresek tipis dan kotor mudah tersangkut di mesin sortir daur ulang.',
     misconception:
       'Semua kantong plastik sering dianggap otomatis masuk tong daur ulang.',
     recyclingImpact:
-      'Plastik film tipis yang kotor sering melilit poros mesin pencacah di pabrik sortir dan memiliki biaya pencucian yang jauh lebih tinggi dari nilai jualnya.',
+      'Plastik film tipis yang kotor sering melilit poros mesin pencacah di pabrik sortir dan memiliki biaya pencucian yang lebih tinggi dari nilai jualnya.',
     scientificFact:
       'Kantong plastik sekali pakai membutuhkan waktu puluhan hingga ratusan tahun untuk terpecah menjadi mikroplastik di tanah dan perairan.',
     actionTip:
@@ -789,16 +789,16 @@ export const TRASH_ITEMS = [
     composition: 'Tembaga, Timbal Solder & Selubung PVC (E-Waste B3)',
     isTrap: true,
     isB3: true,
-    weightKg: 0.15,
+    weightKg: 0.06,
     icon: 'cable',
     clue: 'Kabel pengisi daya ponsel atau earphone putus yang sudah tidak berfungsi',
     shortFeedback: 'Termasuk limbah elektronik (e-waste/B3). Jangan dibuang ke tong biasa.',
     misconception:
       'Sering dibuang ke tong plastik atau sampah umum karena terbungkus karet/plastik.',
     recyclingImpact:
-      'Jika dibuang ke TPA dan terbakar, selubung PVC dan solder timbal pada kabel melepaskan gas dioksin dan logam berat beracun ke udara.',
+      'Jika dibuang ke TPA dan terbakar, selubung PVC dan solder timbal pada kabel melepaskan gas beracun dan logam berat ke udara serta tanah.',
     scientificFact:
-      'Limbah elektronik (e-waste) mengandung logam berat seperti timbal dan zat penghambat nyala api brominasi yang berbahaya bagi lingkungan dan saraf.',
+      'Limbah elektronik (e-waste) mengandung logam berat seperti timbal dan zat aditif berbahaya sehingga termasuk sampah spesifik B3 berdasarkan PP No. 27 Tahun 2020.',
     actionTip:
       'Kumpulkan kabel dan elektronik rusak, lalu serahkan ke dropbox e-waste resmi di pusat kota atau gerai elektronik.',
   },
@@ -809,7 +809,7 @@ export const TRASH_ITEMS = [
     composition: 'Tabung Logam Bertekanan + Residu Propellan & Insektisida B3',
     isTrap: true,
     isB3: true,
-    weightKg: 0.25,
+    weightKg: 0.18,
     icon: 'spray-can',
     clue: 'Kaleng semprotan nyamuk, cat semprot, atau parfum bertekanan yang habis',
     shortFeedback: 'Limbah B3 bertekanan yang berisiko meledak di truk sampah atau tungku daur ulang.',
@@ -818,7 +818,7 @@ export const TRASH_ITEMS = [
     recyclingImpact:
       'Sisa gas propelan yang terperangkap dapat meledak saat kaleng dipres di truk sampah atau dilebur dalam tungku peleburan logam.',
     scientificFact:
-      'Kaleng aerosol mengandung senyawa volatil mudah terbakar dan residu bahan kimia B3 sehingga memerlukan penanganan khusus terpisah dari logam rumah tangga.',
+      'Kaleng aerosol mengandung gas bertekanan mudah terbakar dan residu bahan kimia B3 sehingga memerlukan penanganan khusus terpisah dari logam rumah tangga.',
     actionTip:
       'Jangan melubangi atau membakar kaleng aerosol; pisahkan ke wadah khusus B3 untuk disetor ke pengelola limbah resmi.',
   },
@@ -838,7 +838,7 @@ export function shuffleItems(items) {
 
 /**
  * TrashDeck Manager
- * Menjamin seluruh 28 item muncul satu per satu dalam 1 siklus tanpa duplikasi.
+ * Menjamin seluruh 40 item muncul satu per satu dalam 1 siklus tanpa duplikasi.
  * Jika seluruh item telah ditarik, deck akan diacak ulang untuk siklus berikutnya
  * dengan jaminan item pertama di siklus baru tidak sama dengan item terakhir di siklus sebelumnya.
  */
@@ -885,4 +885,34 @@ export function getRandomTrashItem(excludeId = null) {
     : TRASH_ITEMS;
   const randomIndex = Math.floor(Math.random() * filtered.length);
   return filtered[randomIndex];
+}
+
+/**
+ * Menghitung estimasi bobot simulasi (kg) dari rekaman sesi bermain.
+ * - totalWeightKg: seluruh item yang berhasil dipilah dengan benar.
+ * - divertedWeightKg: khusus item organik & daur ulang yang benar-benar berpotensi dialihkan dari TPA.
+ */
+export function calculateSessionWeights(records = []) {
+  let total = 0;
+  let diverted = 0;
+
+  for (const record of records) {
+    if (!record?.isCorrect || !record?.item) continue;
+    const weight =
+      typeof record.item.weightKg === 'number' && record.item.weightKg > 0
+        ? record.item.weightKg
+        : 0.05;
+    total += weight;
+    if (
+      record.item.category === 'organik' ||
+      record.item.category === 'daur_ulang'
+    ) {
+      diverted += weight;
+    }
+  }
+
+  return {
+    totalWeightKg: Number(total.toFixed(2)),
+    divertedWeightKg: Number(diverted.toFixed(2)),
+  };
 }
