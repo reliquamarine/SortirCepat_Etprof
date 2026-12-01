@@ -10,6 +10,7 @@ import {
   AlertTriangle,
   ChevronDown,
   X,
+  Trophy,
 } from 'lucide-react';
 
 /**
@@ -222,18 +223,27 @@ export default function EndScreen({ stats, onPlayAgain }) {
       {/* 1. Top Summary Card */}
       <div className="summary-card">
         <div className="summary-left">
-          {/* Status badge pill */}
-          <div className="summary-badge-pill">
-            {stats.finishReason === 'lives_out' ? (
-              <>
-                <AlertTriangle size={15} className="text-amber-600" />
-                <span>Bar Kesehatan Bumi Habis!</span>
-              </>
-            ) : (
-              <>
-                <CheckCircle2 size={15} className="text-green-700" />
-                <span>Sesi 60 detik selesai!</span>
-              </>
+          {/* Status badge pill & New Record badge */}
+          <div className="summary-badges-row">
+            <div className="summary-badge-pill">
+              {stats.finishReason === 'lives_out' ? (
+                <>
+                  <AlertTriangle size={15} className="text-amber-600" />
+                  <span>Bar Kesehatan Bumi Habis!</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 size={15} className="text-green-700" />
+                  <span>Sesi 60 detik selesai!</span>
+                </>
+              )}
+            </div>
+
+            {stats.isNewRecord && (
+              <div className="summary-record-badge">
+                <Trophy size={14} />
+                <span>Rekor Baru!</span>
+              </div>
             )}
           </div>
 
@@ -283,11 +293,14 @@ export default function EndScreen({ stats, onPlayAgain }) {
 
         {/* Right 2x2 Stats Grid */}
         <div className="summary-stats-grid">
-          {/* Box 1: Skor Akhir */}
+          {/* Box 1: Skor Akhir & Best Score */}
           <div className="stat-box">
             <span className="stat-box-label">SKOR AKHIR</span>
             <span className="stat-box-value">
               {stats.score.toLocaleString('id-ID')}
+            </span>
+            <span className="stat-box-sub">
+              Best Score: {(stats.bestScore ?? stats.score).toLocaleString('id-ID')}
             </span>
           </div>
 

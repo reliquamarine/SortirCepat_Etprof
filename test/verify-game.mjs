@@ -1,6 +1,7 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
 import { TRASH_ITEMS, TrashDeck } from '../src/data/trashItems.js';
+import { getHighScore, saveHighScore, HIGH_SCORE_KEY } from '../src/utils/storage.js';
 
 console.log('--- Testing Sortir Cepat Database & Game Logic ---');
 
@@ -103,5 +104,44 @@ assert(!fs.existsSync('public/favicon.svg'), 'public/favicon.svg should have bee
 assert(fs.existsSync('public/sortircepat.png'), 'public/sortircepat.png should exist');
 assert(fs.existsSync('src/assets/sortircepat.png'), 'src/assets/sortircepat.png should exist');
 console.log('✓ Verified template files cleanup and new logo presence');
+
+// Test 7: Local High Score scenarios (1-8) & corrupted storage resilience
+const storageMap = new Map();
+globalThis.localStorage = {
+  getItem: (k) => (storageMap.has(k) ? storageMap.get(k) : null),
+  setItem: (k, v) => storageMap.set(k, String(v)),
+  removeItem: (k) => storageMap.delete(k),
+  clear: () => storageMap.clear(),
+};
+
+// Kondisi awal belum ada high score
+assert.strictEqual(getHighScore(), 0);
+
+// Skenario 1 & 2: Pemain pertama kali bermain dan mendapat skor 500 -> Best Score = 500
+let res = saveHighScore(500);
+assert.deepStrictEqual(res, { isNewRecord: true, highScore: 500 });
+assert.strictEqual(getHighScore(), 500);
+
+// Skenario 3 & 4: Pemain bermain lagi dan mendapat skor 400 -> Best Score tetap 500
+res = saveHighScore(400);
+assert.deepStrictEqual(res, { isNewRecord: false, highScore: 500 });
+assert.strictEqual(getHighScore(), 500);
+
+// Skenario 5 & 6: Pemain mendapat skor 700 -> Best Score diperbarui menjadi 700
+res = saveHighScore(700);
+assert.deepStrictEqual(res, { isNewRecord: true, highScore: 700 });
+
+// Skenario 7 & 8: Simulasi refresh halaman (baca ulang dari localStorage) -> tetap 700, skor sesi baru 0/300 tidak menimpa
+assert.strictEqual(getHighScore(), 700);
+res = saveHighScore(300);
+assert.deepStrictEqual(res, { isNewRecord: false, highScore: 700 });
+assert.strictEqual(getHighScore(), 700);
+
+// Validasi data korup / negatif di localStorage
+storageMap.set(HIGH_SCORE_KEY, 'not-a-number');
+assert.strictEqual(getHighScore(), 0);
+storageMap.set(HIGH_SCORE_KEY, '-250');
+assert.strictEqual(getHighScore(), 0);
+console.log('✓ Verified all 8 Local High Score scenarios and corrupted storage validation');
 
 console.log('\nAll test suites passed with 100% success! 🎉');

@@ -41,12 +41,13 @@ export default function App() {
 
   // Game over callback from gameplay
   const handleGameOver = (stats) => {
-    setLastStats(stats);
-    // Check and save high score
     const result = saveHighScore(stats.score);
-    if (result.isNewRecord) {
-      setHighScore(result.highScore);
-    }
+    setHighScore(result.highScore);
+    setLastStats({
+      ...stats,
+      bestScore: result.highScore,
+      isNewRecord: result.isNewRecord,
+    });
     setCurrentScreen('gameover');
   };
 
