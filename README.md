@@ -42,7 +42,7 @@ Banyak masyarakat beranggapan bahwa memilah sampah cukup dengan membuangnya ke t
 1. **Simulasi Sortir 60 Detik yang Nyata & Responsif**:
    - Timer hitung mundur 60 detik yang berjalan real-time dengan peringatan visual ketika waktu tersisa $\le$ 10 detik.
 2. **Sistem Pengacakan Kartu Tanpa Duplikasi (TrashDeck Shuffler)**:
-   - Database berisi **28 item sampah harian** lengkap dengan komposisi material dan fakta ilmiah.
+   - Database berisi **40 item sampah harian** (10 Organik, 10 Daur Ulang, 20 Residu & B3) lengkap dengan komposisi material, estimasi bobot simulasi, serta penjelasan ilmiah/regulatif (**PP No. 27 Tahun 2020**).
    - Menggunakan algoritma *Fisher-Yates Bag/Deck Randomizer*, menjamin setiap item muncul tepat 1 kali dalam satu siklus tanpa pengulangan acak yang merugikan pemain. Dilengkapi proteksi batas siklus (*boundary swap*).
 3. **Tiga Zona Kategori Tong Pemilahan**:
    - **Tong Hijau — Organik**: Sisa makanan, kulit buah, dedaunan, cangkang telur, dan materi alami mudah terurai.
@@ -60,12 +60,13 @@ Banyak masyarakat beranggapan bahwa memilah sampah cukup dengan membuangnya ke t
    - Menghadapi jebakan miskonsepsi umum masyarakat (*struk belanja thermal, gelas kopi kertas, kardus berminyak, kantong teh celup, dll.*).
    - Menampilkan pop-up edukasi ringkas selama 2.8 detik berisi alasan utama kesalahan tanpa membekukan timer atau menghalangi input pemain.
 7. **Layar Akhir Reflektif & Bedah Jebakan (End Screen)**:
-   - Konversi estimasi dampak lingkungan: total kilogram sampah yang berhasil diselamatkan dari TPA dan estimasi emisi gas CO2 yang dicegah.
+   - Estimasi bobot simulasi: menampilkan total kilogram sampah yang berhasil **dipilah dengan tepat** (`totalWeightKg`) serta rincian bobot sampah **organik & daur ulang** yang berpotensi dialihkan dari TPA (`divertedWeightKg`).
    - Tab filter: melihat *Semua* item yang muncul di sesi permainan atau hanya item yang membuat pemain *Terkecoh*.
-   - Panel detail interaktif: Membedah komposisi material, miskonsepsi umum, dampak nyata di fasilitas daur ulang, bedah fakta ilmiah, dan langkah aksi nyata mulai besok.
+   - Panel detail interaktif: Membedah komposisi material, estimasi bobot per item, miskonsepsi umum, dampak nyata di fasilitas daur ulang, bedah fakta ilmiah, dan langkah aksi nyata mulai besok.
+   - **Tampilan Adaptif Desktop & HP Portrait**: Mode desktop/landscape menampilkan daftar dan panel detail secara berdampingan (kiri-kanan), sedangkan mode HP portrait menggunakan sistem **pop-down / expandable accordion** agar nyaman dibaca tanpa scroll panjang.
    - Tiga kebiasaan utama yang paling berdampak bagi pelestarian lingkungan.
-8. **Rekor Pribadi & Fitur Share Score**:
-   - Menyimpan rekor skor tertinggi pemain di `localStorage`.
+8. **Rekor Pribadi (Local High Score) & Fitur Share Score**:
+   - Menyimpan Best Score pemain secara lokal di `localStorage` (`sortircepat_high_score`, dimulai dari `0`) lengkap dengan validasi data dan badge indikator **Rekor Baru!** pada End Screen.
    - Tombol **Bagikan Skor** dengan integrasi ganda: menggunakan **Web Share API** bawaan untuk mobile/tablet dan fallback **Clipboard API** (salin teks) otomatis untuk desktop.
 9. **Audio Synthesizer Mandiri**:
    - Efek suara interaktif (*chime jawaban benar, nada combo streak, buzzer salah, alarm waktu kritis, dan victory sound*) dibangun menggunakan browser **Web Audio API** native tanpa ketergantungan file MP3 eksternal. Tersedia tombol mute/unmute audio.
@@ -105,7 +106,7 @@ sortircepat/
 │   │   ├── SortingBins.jsx      # Tiga tong sampah interaktif (dropzone & shortcut)
 │   │   └── TrashCard.jsx        # Kartu barang interaktif (drag, swipe, & animasi)
 │   ├── data/
-│   │   └── trashItems.js        # Database 28 sampah harian & class TrashDeck
+│   │   └── trashItems.js        # Database 40 sampah harian, TrashDeck, & hitung bobot
 │   ├── utils/
 │   │   ├── audio.js             # Web Audio API sound synthesizer
 │   │   └── storage.js           # Manajemen rekor skor & preferensi di localStorage
